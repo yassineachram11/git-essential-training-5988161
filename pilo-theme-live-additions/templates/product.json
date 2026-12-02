@@ -8,6 +8,35 @@
  * ------------------------------------------------------------
  */{
   "sections": {
+    "black_friday": {
+      "type": "black-friday",
+      "settings": {
+        "end_date": "2026-11-27",
+        "end_hour": 23,
+        "ribbon_text": "Black Friday: 1 for $55 · 2 for $89 · Ends tonight 11 PM",
+        "photo_flag": "BLACK FRIDAY −31%",
+        "price_tag": "BLACK FRIDAY",
+        "black": "#0d0d12",
+        "gold": "#f5c451",
+        "red": "#e0483e"
+      }
+    },
+    "christmas": {
+      "type": "christmas",
+      "settings": {
+        "start_date": "2026-11-27",
+        "start_hour": 23,
+        "end_date": "2026-12-25",
+        "end_hour": 23,
+        "ribbon_text": "🎄 The gift they'll use every night · Free delivery across Lebanon · Pay on delivery · Order by Dec 20 for Christmas 🎁",
+        "photo_flag": "",
+        "price_tag": "🎄 CHRISTMAS",
+        "bar_only": false,
+        "green": "#0f3d2e",
+        "red": "#b3262e",
+        "gold": "#f5c451"
+      }
+    },
     "main": {
       "type": "main-product",
       "blocks": {
@@ -27,12 +56,8 @@
         "subtitle": {
           "type": "subtitle",
           "settings": {
-            "text": "Wake up without neck pain. Contour memory foam for back and side sleepers."
+            "text": "Wake up without neck pain. Contour memory foam for back and side sleepers. · مخدة للرقبة، للنوم على الضهر أو الجنب"
           }
-        },
-        "judge_me_reviews_preview_badge_WRUjdU": {
-          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {}
         },
         "benefits": {
           "type": "benefits",
@@ -53,7 +78,7 @@
             "label": "Offer ends in",
             "date": "2026-11-27",
             "hour": 23,
-            "expired_text": "This offer has ended"
+            "expired_text": "🚚 Free delivery, no minimum · 🎄 Order by Dec 20 for Christmas"
           }
         },
         "bundle": {
@@ -83,22 +108,10 @@
             "variant_index": 2,
             "label": "",
             "note": "One for you, one for your partner, or keep one as a gift",
-            "badge": "For couples",
+            "badge": "🎁 Gift one, keep one",
             "units": 2,
             "savings_override": "",
             "preselect": true
-          }
-        },
-        "pack_3": {
-          "type": "bundle_option",
-          "settings": {
-            "variant_index": 3,
-            "label": "",
-            "note": "",
-            "badge": "Best value",
-            "units": 3,
-            "savings_override": "",
-            "preselect": false
           }
         },
         "buy_buttons": {
@@ -114,11 +127,11 @@
             "stock_batch_total": 90,
             "stock_bar_label": "[claimed] of [total] claimed",
             "stock_bar_min": 10,
-            "add_label": "",
+            "add_label": "Order now · Pay on delivery",
             "soldout_label": "",
             "show_buy_now": false,
             "buy_now_label": "Buy it now",
-            "show_dynamic_checkout": true,
+            "show_dynamic_checkout": false,
             "size": "large",
             "full_width": false,
             "radius": 8,
@@ -143,7 +156,7 @@
             "heading": "",
             "layout": "card",
             "icon_style": "soft",
-            "item_1": "Free delivery across Lebanon · 1–5 days",
+            "item_1": "Free delivery across Lebanon · 4 days max",
             "item_2": "Pay cash on delivery",
             "item_3": "OEKO-TEX certified fabric"
           }
@@ -152,8 +165,8 @@
           "type": "trust_item",
           "settings": {
             "icon": "truck",
-            "text": "Free delivery across Lebanon · 1–5 days",
-            "note": "",
+            "text": "Free delivery anywhere in Lebanon",
+            "note": "No minimum spend · Delivered in 4 days max",
             "link": ""
           }
         },
@@ -161,8 +174,8 @@
           "type": "trust_item",
           "settings": {
             "icon": "check",
-            "text": "Pay cash when it's in your hands",
-            "note": "No card, nothing paid in advance",
+            "text": "💵 Pay cash when it's in your hands",
+            "note": "No card needed · We call you to confirm before sending",
             "link": ""
           }
         },
@@ -200,7 +213,7 @@
           "type": "collapsible",
           "settings": {
             "heading": "Delivery and payment",
-            "content": "<p><strong>Free delivery anywhere in Lebanon</strong>, in 1–5 days depending on where you are.</p><p>We confirm every order by message before sending it. You pay the courier <strong>in cash</strong> when the box is in your hands: no card needed, nothing paid in advance.</p>"
+            "content": "<p><strong>Free delivery anywhere in Lebanon</strong>, in 4 days max, wherever you are.</p><p>We confirm every order by message before sending it. You pay the courier <strong>in cash</strong> when the box is in your hands: no card needed, nothing paid in advance.</p>"
           }
         },
         "c_returns": {
@@ -209,52 +222,59 @@
             "heading": "Returns",
             "content": "<p>Because a pillow rests against your face all night, we can only take back packs that are still sealed and unopened — the same rule any hygiene product follows. What protects you is that you pay nothing in advance: the courier takes the cash only once the box is in your hands. If what arrives is damaged or is not what you ordered, message us on WhatsApp and we will replace it.</p>"
           }
+        },
+        "trust_item_lb": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "star",
+            "text": "A small Lebanese brand 🇱🇧",
+            "note": "30+ pillows delivered · Real people answer on WhatsApp",
+            "link": ""
+          }
+        },
+        "c_why": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Why Pilo costs more than a $15 pillow",
+            "content": "<p>A cheap neck pillow is usually a flat block of foam. Here is what the extra pays for:</p><ul><li><strong>A real contour shape:</strong> a neck roll, a centre hollow for your head and raised side wings, so your neck stays in line on your back or your side.</li><li><strong>Baby-grade certified materials:</strong> OEKO-TEX® STANDARD 100 at Class I, the strictest class, certificate 25.HCN.94660 that you can check yourself.</li><li><strong>A cooling cover that zips off</strong> and goes in the washing machine.</li><li><strong>Free delivery anywhere in Lebanon</strong>, with no minimum, and you pay only when it is in your hands.</li></ul><p>You use a pillow 8 hours a night, every night. That is about 15 cents a night over the first year.</p>"
+          }
+        },
+        "c_about": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Who's behind Pilo?",
+            "content": "<p>Pilo is a small Lebanese brand 🇱🇧. We sell one pillow, and we stand behind it.</p><p>We confirm every order by message before it leaves, the courier only takes cash once the box is in your hands, and a real person answers on <a href=\"https://wa.me/96178953771\" target=\"_blank\" rel=\"noopener\">WhatsApp</a> 7 days a week. More than 30 pillows delivered across Lebanon so far.</p>"
+          }
         }
       },
       "block_order": [
         "judge_me_reviews_trust_badge_iJqVcR",
         "title",
         "subtitle",
-        "judge_me_reviews_preview_badge_WRUjdU",
         "benefits",
         "price",
         "offer_countdown",
         "bundle",
         "pack_1",
         "pack_2",
-        "pack_3",
         "buy_buttons",
-        "whatsapp",
         "trust",
-        "trust_item_JxBhxV",
         "trust_item_ePJUrT",
+        "trust_item_JxBhxV",
+        "trust_item_lb",
         "trust_item_YyUrd3",
+        "whatsapp",
         "review_strip",
+        "c_why",
         "c_fit",
         "c_specs",
         "c_delivery",
-        "c_returns"
+        "c_returns",
+        "c_about"
       ],
       "settings": {
         "show_buy_bar": true,
         "background_style": "none"
-      }
-    },
-    "comparison_slider_DqMA4C": {
-      "type": "comparison-slider",
-      "settings": {
-        "before_image": "shopify://shop_images/watermark-removed-Gemini_Generated_Image_n3ua8zn3ua8zn3ua.png",
-        "before_label": "✕ Your neck tonight",
-        "after_image": "shopify://shop_images/after.jpg",
-        "after_label": "✓ Your neck on Pilo",
-        "eyebrow": "It's not your mattress. It's your pillow.",
-        "heading": "مش الفرشة… هي المخدة",
-        "text": "A flat pillow lets your head drop and your neck bend, all night. Drag to see what changes.",
-        "slider_label": "Drag to compare your neck on a flat pillow and on Pilo",
-        "image_ratio": "landscape",
-        "max_width": 900,
-        "show_hint": true,
-        "background": "#f6f8fb"
       }
     },
     "the_problem": {
@@ -267,8 +287,7 @@
         "text": "<p>A flat pillow lets your head drop and your neck bend out of line — for seven or eight hours, every night. You wake up stiff, blame the desk, and book another physio session. The cause is under your head.</p>",
         "button_label": "",
         "button_link": ""
-      },
-      "disabled": true
+      }
     },
     "how_it_works": {
       "type": "image-with-text",
@@ -280,8 +299,24 @@
         "text": "<p>Pilo is shaped in zones: a <strong>cervical extension zone</strong> that supports the curve of your neck, a lower <strong>head support zone</strong> so your head doesn't tip forward, and <strong>arm support zones</strong> at the sides for side sleepers.</p>",
         "button_label": "",
         "button_link": ""
-      },
-      "disabled": true
+      }
+    },
+    "comparison_slider_DqMA4C": {
+      "type": "comparison-slider",
+      "settings": {
+        "before_image": "shopify://shop_images/watermark-removed-Gemini_Generated_Image_n3ua8zn3ua8zn3ua.png",
+        "before_label": "Normal pillow",
+        "after_image": "shopify://shop_images/after.jpg",
+        "after_label": "Pilo 1.0",
+        "eyebrow": "See the difference",
+        "heading": "Normal pillow vs Pilo 1.0",
+        "text": "Drag the handle to see what proper cervical support changes.",
+        "slider_label": "Drag to compare a normal pillow with the Pilo 1.0",
+        "image_ratio": "landscape",
+        "max_width": 900,
+        "show_hint": true,
+        "background": "#ffffff"
+      }
     },
     "ugc_videos_NeLwQr": {
       "type": "ugc-videos",
@@ -303,41 +338,11 @@
             "handle": "",
             "quote": ""
           }
-        },
-        "video_inFChB": {
-          "type": "video",
-          "settings": {
-            "video": "shopify://files/videos/pilo-customer-review-3.mp4",
-            "name": "",
-            "handle": "",
-            "quote": ""
-          }
-        },
-        "video_PjWmbV": {
-          "type": "video",
-          "settings": {
-            "video": "shopify://files/videos/pilo-meta-ad-cr005.mp4",
-            "name": "",
-            "handle": "",
-            "quote": ""
-          }
-        },
-        "video_MKQCqR": {
-          "type": "video",
-          "settings": {
-            "video": "shopify://files/videos/pilo-meta-ad-cr004-short.mp4",
-            "name": "",
-            "handle": "",
-            "quote": ""
-          }
         }
       },
       "block_order": [
         "video_9A4qaJ",
-        "video_9H6miM",
-        "video_inFChB",
-        "video_PjWmbV",
-        "video_MKQCqR"
+        "video_9H6miM"
       ],
       "settings": {
         "eyebrow": "See it",
@@ -394,7 +399,7 @@
           "type": "item",
           "settings": {
             "icon": "truck",
-            "title": "Free delivery, 1–5 days",
+            "title": "Free delivery, 4 days max",
             "text": "Anywhere in Lebanon, with no minimum spend."
           }
         },
@@ -534,7 +539,7 @@
             "label": "Free delivery, no minimum spend",
             "note": "",
             "mine": "yes",
-            "mine_note": "1–5 days across Lebanon",
+            "mine_note": "4 days max across Lebanon",
             "theirs": "partial",
             "theirs_note": "Often only above a spend threshold"
           }
@@ -618,7 +623,7 @@
           "type": "question",
           "settings": {
             "question": "How long does delivery take, and what does it cost?",
-            "answer": "<p>Delivery is free anywhere in Lebanon. We confirm every order by message or email, then send it out — it reaches you in 1–5 days depending on where you are.</p>"
+            "answer": "<p>Delivery is free anywhere in Lebanon. We confirm every order by message or email, then send it out — it reaches you in 4 days max.</p>"
           }
         },
         "q_position": {
@@ -699,10 +704,12 @@
     }
   },
   "order": [
+    "black_friday",
+    "christmas",
     "main",
-    "comparison_slider_DqMA4C",
     "the_problem",
     "how_it_works",
+    "comparison_slider_DqMA4C",
     "ugc_videos_NeLwQr",
     "who_for",
     "reviews_heading",
