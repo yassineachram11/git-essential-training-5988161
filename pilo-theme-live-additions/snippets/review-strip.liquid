@@ -1,0 +1,126 @@
+{%- comment -%}
+  Star summary plus a few short review quotes, for use inside the buy stack.
+
+  Reads Judge.me's own metafields rather than hard-coded text, so new reviews
+  appear here on their own and nothing has to be retyped into the theme.
+
+  Placed BELOW the buy buttons on purpose. On a phone the Add to cart button
+  already starts around 1,085px down a ~7,000px page; anything added above it
+  pushes the only element that earns money further off screen.
+
+  The rating comes from judgeme.review_widget_data, the same metafield as the
+  quotes, so the stars and the text can never disagree. The standard
+  reviews.rating_count metafield is only a fallback for the count.
+
+  Accepts:
+    prod    - the product to read reviews from. Required on the home page,
+              where onepage-buy takes its product from a section setting and
+              the global `product` is nil.
+    limit   - how many quotes to show (default 3)
+    anchor  - section name of the full review widget, e.g.
+              "judgeme_review_widget". Shopify prefixes real section ids with
+              "shopify-section-template--<n>__", which Liquid can't know from
+              inside another section, so the href is resolved at runtime.
+    attrs   - block.shopify_attributes
+{%- endcomment -%}
+
+{%- liquid
+  assign pr = prod | default: product
+  assign data = pr.metafields.judgeme.review_widget_data.value
+  assign shown = limit | default: 3
+
+  assign score = data.average_rating | times: 1.0
+  assign total = data.number_of_reviews
+  if total == blank or total == 0
+    assign total = pr.metafields.reviews.rating_count.value
+  endif
+  assign rounded = score | round
+  assign score_text = score | round: 1
+-%}
+
+{%- if data.reviews.size > 0 and total > 0 -%}
+  {{ 'review-strip.css' | asset_url | stylesheet_tag }}
+
+  <div class="review-strip" {{ attrs }}>
+    <a class="review-strip__summary" href="#" data-review-anchor="{{ anchor | escape }}">
+      <span class="review-strip__stars" aria-hidden="true">
+        {%- for i in (1..5) -%}{% if i <= rounded %}★{% else %}☆{% endif %}{%- endfor -%}
+      </span>
+      <span class="review-strip__score">{{ score_text }}</span>
+      <span class="review-strip__count">
+        {{- total }} {% if total == 1 %}review{% else %}reviews{% endif -%}
+      </span>
+      <span class="visually-hidden">{{ score_text }} out of 5 from {{ total }} reviews</span>
+    </a>
+
+    {%- comment -%}
+      Highest rated first. Judge.me hands over its reviews newest first, so a
+      3-star rating with no text could otherwise sit right under the buy
+      button. Pick in passes:
+        1. 5 stars with a customer photo
+        2. 5 stars with a real sentence (20+ characters)
+        3. 5 stars with any text
+        4. 4 stars with text
+      Ratings with no text, and anything under 4 stars, are never quoted here;
+      they still count in the average and appear in the full review section.
+    {%- endcomment -%}
+    {%- assign filled = 0 -%}
+    <ul class="review-strip__list" role="list">
+      {%- for tier in (1..4) -%}
+        {%- for review in data.reviews -%}
+          {%- if filled < shown -%}
+            {%- liquid
+              assign stars = review.rating | times: 1
+              assign chars = review.body | strip_html | strip | size
+              assign photo = review.pictures_urls[0].small
+              assign rank = 0
+              if stars == 5 and chars > 0 and photo != blank
+                assign rank = 1
+              elsif stars == 5 and chars >= 20
+                assign rank = 2
+              elsif stars == 5 and chars > 0
+                assign rank = 3
+              elsif stars == 4 and chars > 0
+                assign rank = 4
+              endif
+            -%}
+            {%- if rank == tier -%}
+              {%- render 'review-strip-card', review: review -%}
+              {%- assign filled = filled | plus: 1 -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+
+  <script>
+    /* Point the summary at the real review section. Shopify's section ids are
+       prefixed per template, so match on the suffix. If the section isn't on
+       this page, drop the href so it stops looking clickable. */
+    (function () {
+      /* The strip renders inside the product section, which Shopify outputs
+         before the review section further down the page, so the target does
+         not exist yet at parse time. Wait for the document. */
+      function wire() {
+        document.querySelectorAll('[data-review-anchor]').forEach(function (link) {
+          var name = link.getAttribute('data-review-anchor');
+          var target = name && (
+            document.getElementById('shopify-section-' + name) ||
+            document.querySelector('[id$="__' + name + '"]')
+          );
+          if (target) {
+            link.setAttribute('href', '#' + target.id);
+          } else {
+            link.removeAttribute('href');
+          }
+        });
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', wire);
+      } else {
+        wire();
+      }
+    })();
+  </script>
+{%- endif -%}
