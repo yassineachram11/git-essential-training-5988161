@@ -1,0 +1,267 @@
+{
+ "a": {
+  "hook": "Stiff neck<br>every morning? 🇱🇧",
+  "end": [
+   "Wake up without<br>neck pain.",
+   "Contour memory foam · Back & side sleepers"
+  ],
+  "lines": [
+   {
+    "cap": "Live in Lebanon & wake up with a stiff neck?",
+    "clips": [
+     [
+      0.2,
+      1.9
+     ],
+     [
+      4.5,
+      5.4
+     ]
+    ],
+    "hook": true
+   },
+   {
+    "cap": "It's probably not the stress…",
+    "clips": [
+     [
+      2.3,
+      4.4
+     ]
+    ],
+    "hook": true
+   },
+   {
+    "cap": "It's your pillow.",
+    "clips": [
+     [
+      14.9,
+      16.6
+     ]
+    ]
+   },
+   {
+    "cap": "A flat pillow bends your neck all night",
+    "clips": [
+     [
+      12.0,
+      14.9
+     ]
+    ]
+   },
+   {
+    "cap": "Neck roll fills the gap · hollow holds your head",
+    "clips": [
+     [
+      21.0,
+      22.55
+     ],
+     [
+      22.6,
+      24.0
+     ]
+    ]
+   },
+   {
+    "cap": "Back or side: your neck stays straight",
+    "clips": [
+     [
+      38.45,
+      39.1
+     ],
+     [
+      39.2,
+      40.3
+     ]
+    ]
+   },
+   {
+    "cap": "Free delivery all over Lebanon · Pay cash on delivery",
+    "clips": [
+     [
+      18.3,
+      20.4
+     ]
+    ],
+    "endAt": 1.4
+   }
+  ]
+ },
+ "b": {
+  "hook": "How many pillows<br>have you tried? 😩",
+  "end": [
+   "You don't need<br>more pillows.",
+   "You need the right shape · Contour memory foam"
+  ],
+  "lines": [
+   {
+    "cap": "How many pillows have you bought this year?",
+    "clips": [
+     [
+      5.5,
+      7.4
+     ]
+    ],
+    "hook": true
+   },
+   {
+    "cap": "Two? Three?",
+    "clips": [
+     [
+      2.3,
+      3.9
+     ]
+    ],
+    "hook": true
+   },
+   {
+    "cap": "Stacked, folded… still waking up in pain?",
+    "clips": [
+     [
+      0.2,
+      1.9
+     ],
+     [
+      4.5,
+      5.4
+     ],
+     [
+      15.0,
+      16.4
+     ]
+    ],
+    "hook": true
+   },
+   {
+    "cap": "You don't need more pillows. You need the right shape.",
+    "clips": [
+     [
+      21.0,
+      22.55
+     ],
+     [
+      24.0,
+      25.5
+     ]
+    ]
+   },
+   {
+    "cap": "Contour memory foam that holds your neck",
+    "clips": [
+     [
+      22.6,
+      24.0
+     ],
+     [
+      39.2,
+      40.3
+     ]
+    ]
+   },
+   {
+    "cap": "The cover zips off & goes in the machine",
+    "clips": [
+     [
+      26.1,
+      30.3
+     ]
+    ]
+   },
+   {
+    "cap": "1 for $49 · Free delivery across Lebanon",
+    "clips": [
+     [
+      30.8,
+      31.3
+     ],
+     [
+      31.8,
+      33.2
+     ]
+    ],
+    "endAt": 1.6
+   }
+  ]
+ },
+ "c": {
+  "hook": "Christmas gift<br>for mom? 🎄",
+  "end": [
+   "The gift she'll use<br>every night.",
+   "Free delivery before Christmas · Order by Dec 20"
+  ],
+  "lines": [
+   {
+    "cap": "Your mom says her neck hurts every morning?",
+    "clips": [
+     [
+      0.2,
+      1.9
+     ],
+     [
+      4.5,
+      5.4
+     ]
+    ],
+    "hook": true
+   },
+   {
+    "cap": "Don't get her another scarf this Christmas.",
+    "clips": [
+     [
+      18.3,
+      20.4
+     ]
+    ],
+    "hook": true
+   },
+   {
+    "cap": "Get her a pillow she'll use every night.",
+    "clips": [
+     [
+      34.3,
+      35.6
+     ],
+     [
+      31.8,
+      33.0
+     ]
+    ]
+   },
+   {
+    "cap": "Holds her neck in line, on her back or her side",
+    "clips": [
+     [
+      22.6,
+      24.0
+     ],
+     [
+      39.2,
+      40.3
+     ]
+    ]
+   },
+   {
+    "cap": "2 for $79: one for her, one for you 🎁",
+    "clips": [
+     [
+      40.5,
+      41.4
+     ],
+     [
+      34.3,
+      35.6
+     ]
+    ]
+   },
+   {
+    "cap": "Free delivery · Pay cash on delivery",
+    "clips": [
+     [
+      18.3,
+      19.0
+     ]
+    ],
+    "endAt": 0.5
+   }
+  ]
+ }
+}
