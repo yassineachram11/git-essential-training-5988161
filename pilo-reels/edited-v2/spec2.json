@@ -1,0 +1,31 @@
+{
+ "a": {"hook":"Stiff neck<br>every morning? 🇱🇧","end":["Wake up without<br>neck pain.","Contour memory foam · Back & side sleepers"],"name":"stiff-neck-lebanon",
+  "lines":[
+   {"t":"If you live in Lebanon and you wake up with a stiff neck,","clips":[["d",0.2,1.9],["d",4.5,5.4]],"hook":1},
+   {"t":"it's probably not the stress.","clips":[["d",2.3,4.4]],"hook":1},
+   {"t":"It's your pillow.","clips":[["d",14.9,16.6]]},
+   {"t":"A flat pillow lets your neck bend all night long.","clips":[["d",12.75,14.9]]},
+   {"t":"Pilo has a neck roll that fills the gap, and a hollow that holds your head.","clips":[["d",21.0,22.55],["d",22.6,24.0,60],["d",24.0,25.5]]},
+   {"t":"On your back or on your side, your neck stays straight.","clips":[["d",38.45,39.1],["d",39.2,40.3,250]]},
+   {"t":"Free delivery all over Lebanon. You pay cash when it arrives.","clips":[["d",18.3,20.4],["d",32.2,33.55]],"endAt":1.5}
+  ]},
+ "b": {"hook":"How many pillows<br>have you tried? 😩","end":["You don't need<br>more pillows.","You need the right shape · Contour memory foam"],"name":"how-many-pillows",
+  "lines":[
+   {"t":"How many pillows have you bought this year?","clips":[["d",5.5,7.4]],"hook":1},
+   {"t":"Two? Three?","clips":[["d",2.3,3.9]],"hook":1},
+   {"t":"Stacked them, folded them, and still woke up in pain?","clips":[["d",0.2,1.9],["d",4.5,5.4],["d",15.0,16.4]],"hook":1},
+   {"t":"You don't need more pillows. You need the right shape.","clips":[["d",21.0,22.55],["d",24.0,25.5]]},
+   {"t":"Pilo is contour memory foam that holds your neck where it should be.","clips":[["d",22.6,24.0,60],["d",39.2,40.3,250]]},
+   {"t":"And the cover zips off and goes in the washing machine.","clips":[["d",26.1,30.3]]},
+   {"t":"One pillow for forty nine dollars. Free delivery across Lebanon.","clips":[["d",30.8,31.3],["d",32.2,33.55]],"endAt":1.6}
+  ]},
+ "c": {"hook":"Christmas gift<br>for mom? 🎄","end":["The gift she'll use<br>every night.","Free delivery before Christmas · Order by Dec 20"],"name":"gift-for-mom",
+  "lines":[
+   {"t":"Your mom says her neck hurts every single morning?","clips":[["d",0.2,1.9],["d",4.5,5.4]],"hook":1},
+   {"t":"Don't get her another scarf this Christmas.","clips":[["d",18.3,20.4]],"hook":1},
+   {"t":"Get her a pillow she'll use every night.","clips":[["d",34.3,35.6],["d",32.2,33.4]]},
+   {"t":"Pilo holds her neck in line while she sleeps, on her back or her side.","clips":[["d",22.6,24.0,60],["d",39.2,40.3,250]]},
+   {"t":"Two pillows for seventy nine dollars. One for her, one for you.","clips":[["d",40.5,41.4],["d",34.3,35.6]]},
+   {"t":"Free delivery, and you pay cash on delivery.","clips":[["d",18.3,19.2]],"endAt":0.5}
+  ]}
+}
