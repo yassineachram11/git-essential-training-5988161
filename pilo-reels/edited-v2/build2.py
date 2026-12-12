@@ -64,13 +64,13 @@ for k,s in spec.items():
         t+=slot
     total=t
     # render pieces
-    lst=[]
+    lst=[]; cum=0.0
     for pi,p in enumerate(plan):
-        nf=max(2,round(p['od']*FPS)); zin=(pi%2==0)
+        nf=max(2,round((cum+p['od'])*FPS)-round(cum*FPS)); cum+=p['od']; zin=(pi%2==0)
         z=f"1+{Z}*on/{nf}" if zin else f"1+{Z}-{Z}*on/{nf}"
         out=f'{d}/p/{pi:03d}.mp4'
         run(['ffmpeg','-v','error','-y','-ss',f"{p['b']:.3f}",'-t',f"{p['sl']+0.2:.3f}",'-i',SRC[p['src']],'-an','-vf',
-             f"crop=776:1380:{p['x']}:0,setpts=(PTS-STARTPTS)/{p['sp']:.4f},fps={FPS},scale=2160:3840,zoompan=z='{z}':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps={FPS},trim=end_frame={nf},setsar=1,format=yuv420p",
+             f"crop=776:1380:{p['x']}:0,trim=start=0.05,setpts=(PTS-STARTPTS)/{p['sp']:.4f},fps={FPS},scale=2160:3840,zoompan=z='{z}':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps={FPS},trim=end_frame={nf},setsar=1,format=yuv420p",
              '-c:v','libx264','-crf','17','-preset','fast',out])
         lst.append(f"file 'p/{pi:03d}.mp4'")
     open(f'{d}/list.txt','w').write('\n'.join(lst))
@@ -102,11 +102,11 @@ for k,s in spec.items():
         sfx.append(('anoisesrc=d=0.4:c=pink:a=0.6,highpass=f=300,lowpass=f=5000,afade=t=in:d=0.18,afade=t=out:st=0.18:d=0.22,volume=0.22',max(b-0.18,0)))
     sfx.append(('sine=f=1200:d=0.09,afade=t=out:st=0.0:d=0.09,volume=0.35',0.05))
     sfx.append(('anoisesrc=d=0.5:c=pink:a=0.6,highpass=f=300,lowpass=f=5000,afade=t=in:d=0.2,afade=t=out:st=0.2:d=0.3,volume=0.25',max(endstart-0.2,0)))
-    args=['ffmpeg','-v','error','-y','-i',f'{d}/base.mp4','-f','concat','-safe','0','-i',f'{d}/caps.txt','-i',f'{d}/hook.png','-loop','1','-t',f'{total-endstart:.3f}','-i',f'{d}/end.png']
+    args=['ffmpeg','-v','error','-y','-i',f'{d}/base.mp4','-f','concat','-safe','0','-i',f'{d}/caps.txt','-i',f'{d}/hook.png','-loop','1','-t',f'{total-endstart+0.5:.3f}','-i',f'{d}/end.png']
     for w,a0 in auds: args+=['-i',w]
     fc=[f'[1:v]fps={FPS},format=rgba[cap]',
         f"[0:v][cap]overlay=0:0:shortest=0[v1]",
-        f"[v1][2:v]overlay=0:0:enable='lt(t,{hookend:.3f})'[v2]",
+        f"[v1][2:v]overlay=0:0:enable='lt(t,{hookend+0.1:.3f})'[v2]",
         f"[3:v]fps={FPS},format=yuva420p,fade=in:st=0:d=0.3:alpha=1,setpts=PTS+{endstart:.3f}/TB[ec]",
         f"[v2][ec]overlay=0:0:eof_action=pass,trim=0:{total:.3f},format=yuv420p[v]"]
     base=4
