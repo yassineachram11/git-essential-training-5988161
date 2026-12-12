@@ -1,0 +1,140 @@
+<!doctype html><html dir="ltr"><head><meta charset="utf-8"><style>
+@font-face{font-family:Cairo;src:url(cairo-arabic-wght-normal.woff2) format('woff2');font-weight:200 1000;unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:Cairo;src:url(cairo-latin-wght-normal.woff2) format('woff2');font-weight:200 1000}
+@font-face{font-family:A;src:url(assistant-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:A;src:url(assistant-latin-700-normal.woff2);font-weight:700}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#F4F6F9}
+*{box-sizing:border-box}
+.sc{position:absolute;inset:0;overflow:hidden}
+.ar{direction:rtl;font-family:Cairo,'Noto Color Emoji',sans-serif}
+.en{font-family:A,'Noto Color Emoji',sans-serif}
+/* scene1 */
+#s1{background:linear-gradient(#F6EBDD 0 62%,#E4D2BC 62%)}
+.win{position:absolute;left:640px;top:330px;width:320px;height:380px;border:18px solid #fff;border-radius:16px;background:linear-gradient(#BFE0F7,#FCE9C7);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.win:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:14px;margin-left:-7px;background:#fff}
+.sun{position:absolute;right:40px;top:40px;width:90px;height:90px;border-radius:50%;background:#FFD166}
+.bed{position:absolute;left:60px;top:1130px;width:960px;height:200px;background:#8B6B4E;border-radius:24px}
+.mat{position:absolute;left:60px;top:1060px;width:960px;height:90px;background:#fff;border-radius:22px}
+.blanket{position:absolute;left:330px;top:990px;width:690px;height:150px;background:#35608F;border-radius:60px 22px 22px 60px}
+.flatp{position:absolute;left:110px;top:1020px;width:300px;height:56px;background:#fff;border:4px solid #d9dee6;border-radius:30px}
+.head{position:absolute;font-size:190px;line-height:1;width:200px;height:200px;text-align:center}
+.torso{position:absolute;left:430px;top:860px;width:220px;height:240px;background:#F3B05A;border-radius:90px 90px 30px 30px}
+.clock{position:absolute;left:870px;top:880px;font-size:120px}
+.zz{position:absolute;font-family:A;font-weight:800;color:#35608F}
+.akh{position:absolute;left:690px;top:520px;font-size:150px;font-weight:900;color:#d62839;transform-origin:left bottom}
+.hook{position:absolute;left:50px;right:50px;top:110px;background:#fff;border-radius:40px;padding:44px 48px;text-align:center;font-size:76px;line-height:1.04;font-weight:800;color:#2c3845;letter-spacing:-.02em;box-shadow:0 18px 50px rgba(20,40,70,.18)}
+/* chat */
+#s2{background:#E7ECF2}
+.hdr{position:absolute;left:0;right:0;top:0;height:290px;background:#2A4C72;color:#fff;padding:120px 50px 0;display:flex;align-items:center;gap:30px}
+.av{width:120px;height:120px;border-radius:50%;background:#F4F6F9;font-size:72px;display:flex;align-items:center;justify-content:center}
+.ttl{font-size:56px;font-weight:800;line-height:1.1}
+.sub{font-size:36px;opacity:.85;font-weight:600;line-height:1.3}
+.chat{position:absolute;left:0;right:0;top:290px;bottom:0;padding:30px 40px 80px;display:flex;flex-direction:column;justify-content:flex-end;gap:22px;overflow:hidden;
+ background-image:radial-gradient(rgba(42,76,114,.06) 3px,transparent 3px);background-size:46px 46px}
+.m{display:none;max-width:820px;padding:20px 32px 22px;border-radius:36px;font-size:54px;line-height:1.35;font-weight:700;box-shadow:0 4px 10px rgba(0,0,0,.06)}
+.m.me{align-self:flex-end;background:#35608F;color:#fff;border-bottom-right-radius:10px}
+.m.ot{align-self:flex-start;background:#fff;color:#1f2a37;border-bottom-left-radius:10px}
+.nm{display:block;font-size:34px;font-weight:800;margin-bottom:2px}
+.card{padding:16px 16px 18px}
+.card .pic{width:640px;height:330px;border-radius:26px;background:linear-gradient(#EAF0F7,#fff);display:flex;align-items:center;justify-content:center}
+/* scene3 */
+#s3{background:linear-gradient(#1F3550 0 62%,#2A4C72 62%)}
+#s3 .mat{background:#EAF0F7}
+#s3 .blanket{background:#F3B05A}
+.moon{position:absolute;left:110px;top:420px;width:130px;height:130px;border-radius:50%;box-shadow:-34px 10px 0 0 #F7E7B4}
+.star{position:absolute;color:#F7E7B4;font-size:40px}
+.cap3{position:absolute;left:50px;right:50px;top:110px;background:#fff;border-radius:40px;padding:40px 48px;text-align:center;color:#2c3845}
+.cap3 .a{font-size:80px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.cap3 .b{font-size:40px;font-weight:700;color:#5c6b7d;margin-top:14px}
+/* end */
+#s4{background:#F4F6F9;text-align:center;color:#2c3845}
+#s4 img{position:absolute;left:50%;top:300px;transform:translateX(-50%);width:300px}
+.e1{position:absolute;left:0;right:0;top:520px;font-size:84px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.e1b{position:absolute;left:0;right:0;top:720px;font-size:60px;font-weight:800;color:#35608F}
+.pr{position:absolute;left:0;right:0;top:880px;font-size:170px;font-weight:800;color:#2A4C72;letter-spacing:-.03em}
+.pr s{font-size:60px;color:#5c6b7d;font-weight:700;vertical-align:66px;margin-right:18px}
+.p2{position:absolute;left:0;right:0;top:1100px;font-size:52px;font-weight:800;color:#35608F}
+.p3{position:absolute;left:40px;right:40px;top:1200px;font-size:42px;font-weight:700}
+.cta{position:absolute;left:50%;transform:translateX(-50%);top:1360px;background:#2A4C72;color:#fff;font-size:50px;font-weight:800;padding:30px 64px;border-radius:999px;white-space:nowrap}
+</style></head><body>
+<!-- SCENE 1 -->
+<div class="sc" id="s1">
+ <div class="win"><div class="sun"></div></div>
+ <div class="clock" id="clk">⏰</div>
+ <div class="bed"></div><div class="mat"></div>
+ <div id="lie"><div class="flatp"></div><div class="head" id="h1" style="left:150px;top:880px">😴</div><div class="blanket"></div>
+   <div class="zz" id="z1" style="left:300px;top:820px;font-size:70px">Z</div><div class="zz" id="z2" style="left:360px;top:760px;font-size:56px">z</div></div>
+ <div id="sit" style="opacity:0"><div class="torso"></div><div class="head" id="h2" style="left:440px;top:640px">😖</div><div class="blanket" style="left:330px"></div>
+   <svg id="pain" width="1080" height="1920" style="position:absolute;left:0;top:0"><g stroke="#d62839" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <polyline points="400,820 370,800 395,780 365,760"/><polyline points="700,820 730,800 705,780 735,760"/><polyline points="420,880 380,885"/><polyline points="680,880 720,885"/></g></svg>
+   <div class="akh ar" id="akh">آخ!</div></div>
+ <div class="hook en" id="hk">When you tell your Lebanese family your neck hurts 😂</div>
+</div>
+<!-- SCENE 2 -->
+<div class="sc" id="s2">
+ <div class="hdr"><div class="av">👨‍👩‍👧‍👦</div><div><div class="ttl ar">العيلة 🇱🇧❤️</div><div class="sub ar" id="sub">ماما، بابا، تيتا، خالتو، أنا</div></div></div>
+ <div class="chat" id="chat"></div>
+</div>
+<!-- SCENE 3 -->
+<div class="sc" id="s3">
+ <div class="moon"></div><div class="star" style="left:400px;top:470px">✦</div><div class="star" style="left:820px;top:560px">✦</div><div class="star" style="left:620px;top:420px;font-size:28px">✦</div>
+ <div class="bed"></div><div class="mat"></div>
+ <svg width="1080" height="1920" style="position:absolute;left:0;top:0">
+  <g transform="translate(60,890) scale(0.78)"><path d="M40 230 L40 150 Q40 95 105 90 Q170 86 200 120 Q240 165 300 165 Q360 165 395 115 Q425 78 480 82 Q525 88 525 150 L525 230 Q525 245 505 245 L60 245 Q40 245 40 230 Z" fill="#E9EEF5" stroke="#cfd7e2" stroke-width="5"/><path d="M40 150 Q40 95 105 90 Q170 86 200 120 Q240 165 300 165 Q360 165 395 115 Q425 78 480 82 Q525 88 525 150" fill="none" stroke="#1F2D3D" stroke-width="34" stroke-linecap="round"/></g>
+ </svg>
+ <div class="head" id="h3" style="left:170px;top:800px;transform:rotate(-90deg)">😴</div>
+ <div class="blanket" style="top:970px"></div>
+ <svg width="1080" height="1920" style="position:absolute;left:0;top:0"><line id="ln" x1="150" y1="900" x2="1000" y2="900" stroke="#9CC3EE" stroke-width="8" stroke-dasharray="26 16"/></svg>
+ <div class="zz" id="z3" style="left:360px;top:760px;font-size:80px;color:#F7E7B4">Z</div><div class="zz" id="z4" style="left:430px;top:690px;font-size:60px;color:#F7E7B4">z</div>
+ <div class="cap3 en" id="c3"><div class="a">Even Teta wants one 😍</div><div class="b">Contour pillow · neck in line all night</div></div>
+</div>
+<!-- SCENE 4 -->
+<div class="sc en" id="s4"><img src="logo-navy.png">
+ <div class="e1">It's not the hawa.<br>It's the pillow. 😉</div>
+ <div class="e1b ar">مش الهوا… هيدي المخدّة</div>
+ <div class="pr"><s>$80</s>$49</div><div class="p2">or 2 for $79</div>
+ <div class="p3 ar">🚚 توصيل مجاني لكل لبنان · 💵 الدفع عند الاستلام</div>
+ <div class="cta">piloshop.com</div></div>
+<script>
+const PIL=`<svg width="560" height="260" viewBox="0 0 560 260"><path d="M40 230 L40 150 Q40 95 105 90 Q170 86 200 120 Q240 165 300 165 Q360 165 395 115 Q425 78 480 82 Q525 88 525 150 L525 230 Q525 245 505 245 L60 245 Q40 245 40 230 Z" fill="#E9EEF5" stroke="#cfd7e2" stroke-width="5"/><path d="M40 150 Q40 95 105 90 Q170 86 200 120 Q240 165 300 165 Q360 165 395 115 Q425 78 480 82 Q525 88 525 150" fill="none" stroke="#1F2D3D" stroke-width="34" stroke-linecap="round"/><circle cx="300" cy="150" r="7" fill="#fff"/></svg>`;
+const N={mama:['ماما','#c2410c','f'],baba:['بابا','#047857','m'],teta:['تيتا','#7c3aed','f'],khalto:['خالتو','#be185d','f']};
+const M=[[3.2,'me','آخ رقبتي 😩 صحيت مش قادر حرّكها'],[4.3,'mama','ضربة هوا أكيد 🌬️'],[5.3,'baba','قلتلك ما تنام حدّ الشبّاك!'],[6.3,'teta','حطّ فيكس ولفّ رقبتك بشال 🧣'],[7.3,'khalto','نام على مخدّتين، بترتاح 🙏'],[8.5,'me','مش الهوا… المخدّة! 😅'],[9.4,'me','IMG'],[10.6,'teta','وين بتنباع؟ بدّي وحدة 😍'],[11.6,'me','piloshop.com 🚚 توصيل مجاني لكل لبنان']];
+const chat=document.getElementById('chat');
+M.forEach((m,i)=>{const d=document.createElement('div');d.className='m '+(m[1]=='me'?'me':'ot')+(m[2]=='IMG'?' card':'');d.id='m'+i;
+ if(m[2]=='IMG'){d.innerHTML=`<div class="pic">${PIL}</div><div class="ar" style="padding:10px 18px 0;text-align:right">جبت <span class="en" style="direction:ltr;unicode-bidi:isolate">Pilo</span> 😴</div>`}
+ else{d.innerHTML=(m[1]!='me'?`<span class="nm ar" style="color:${N[m[1]][1]}">${N[m[1]][0]}</span>`:'')+`<span class="ar" style="display:block">${m[2]}</span>`}
+ chat.appendChild(d)});
+const T1=2.8,T2=12.7,T3=15.6,END=19.0;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ease=x=>1-Math.pow(1-cl(x),3), back=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function slide(id,tin,tout){const e=document.getElementById(id);let x=0;
+ if(t<tin) x=1080; else if(t<tin+0.35) x=1080*(1-ease((t-tin)/0.35));
+ if(tout!=null&&t>=tout) x=-1080*ease((t-tout)/0.35);
+ e.style.transform=`translateX(${x}px)`; e.style.visibility=(t<tin||(tout!=null&&t>tout+0.36))?'hidden':'visible';}
+let t=0;
+function render(tt){t=tt;
+ slide('s1',-1,T1); slide('s2',T1,T2); slide('s3',T2,T3); slide('s4',T3,null);
+ // S1
+ const hk=document.getElementById('hk'); hk.style.transform=`scale(${back(t/0.4)})`;
+ const sitT=1.45, lie=document.getElementById('lie'), sit=document.getElementById('sit');
+ lie.style.opacity=t<sitT?1:0; sit.style.opacity=t<sitT?0:1;
+ document.getElementById('h1').style.transform=`rotate(${-100+3*Math.sin(t*3)}deg)`;
+ ['z1','z2'].forEach((z,i)=>{const p=((t*0.9+i*0.5)%1);const e=document.getElementById(z);e.style.opacity=t<0.95?(1-p):0;e.style.transform=`translate(${p*40}px,${-p*90}px)`});
+ const ck=document.getElementById('clk'); const ring=t>0.85&&t<1.6; ck.style.transform=ring?`rotate(${18*Math.sin(t*60)}deg) scale(1.15)`:'none';
+ document.getElementById('h2').style.transform=`rotate(${22+(t<1.9?4*Math.sin(t*40):0)}deg)`;
+ document.getElementById('pain').style.opacity=(Math.floor(t*6)%2==0)?1:0.35;
+ const ak=document.getElementById('akh'); ak.style.transform=`scale(${back((t-sitT-0.05)/0.3)}) rotate(-8deg)`;
+ // S2
+ let typing=null;
+ M.forEach((m,i)=>{const e=document.getElementById('m'+i); const vis=t>=m[0]; e.style.display=vis?'block':'none';
+   if(vis){const k=back((t-m[0])/0.28); e.style.transform=`scale(${0.6+0.4*k})`; e.style.transformOrigin=m[1]=='me'?'right bottom':'left bottom'; e.style.opacity=cl((t-m[0])/0.12)}
+   if(m[1]!='me'&&t>=m[0]-0.75&&t<m[0]) typing=m[1];});
+ document.getElementById('sub').textContent= typing? `${N[typing][0]} ${N[typing][2]=='m'?'عم يكتب…':'عم تكتب…'}` : 'ماما، بابا، تيتا، خالتو، أنا';
+ // S3
+ const t3=t-T2; document.getElementById('c3').style.transform=`scale(${back((t3-0.3)/0.35)})`;
+ ['z3','z4'].forEach((z,i)=>{const p=((t3*0.8+i*0.5)%1);const e=document.getElementById(z);e.style.opacity=1-p;e.style.transform=`translate(${p*50}px,${-p*110}px)`});
+ const ln=document.getElementById('ln'); ln.style.opacity=cl((t3-0.8)/0.3); ln.setAttribute('x2',150+850*ease((t3-0.8)/0.6));
+ // S4
+ const t4=t-T3; document.querySelector('#s4 .cta').style.transform=`translateX(-50%) scale(${1+0.04*Math.sin(t4*6)})`;
+}
+render(0);
+</script></body></html>
