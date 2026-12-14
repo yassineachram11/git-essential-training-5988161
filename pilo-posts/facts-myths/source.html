@@ -1,0 +1,103 @@
+<!doctype html><html dir="ltr"><head><meta charset="utf-8"><style>
+@font-face{font-family:P;src:url(playfair-display-latin-wght-normal.woff2) format('woff2');font-weight:400 900}
+@font-face{font-family:P;src:url(playfair-display-latin-wght-italic.woff2) format('woff2');font-weight:400 900;font-style:italic}
+@font-face{font-family:Cairo;src:url(cairo-arabic-wght-normal.woff2) format('woff2');font-weight:200 1000;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:Cairo;src:url(cairo-latin-wght-normal.woff2) format('woff2');font-weight:200 1000}
+body{margin:0;background:#888}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Cairo,'Noto Color Emoji',sans-serif;margin-bottom:20px}
+.navy{background:radial-gradient(120% 90% at 80% 0%,#35608F 0%,#1F3550 55%,#162840 100%);color:#F4F1EA}
+.cream{background:#F6F1EA;color:#1F3550}
+.eb{position:absolute;left:90px;top:110px;font-size:30px;font-weight:800;letter-spacing:.22em}
+.navy .eb{color:#9CC3EE}.cream .eb{color:#35608F}
+.big{position:absolute;left:90px;right:90px;font-family:P;font-weight:800;letter-spacing:-.01em}
+.num{position:absolute;left:80px;top:150px;font-family:P;font-style:italic;font-weight:700;font-size:300px;line-height:1;color:#9CC3EE;opacity:.95}
+.body{position:absolute;left:90px;right:110px;font-size:42px;line-height:1.45;font-weight:500}
+.navy .body{color:#D9E3EE}
+.pill{position:absolute;left:90px;bottom:120px;padding:20px 40px;border-radius:999px;font-size:36px;font-weight:800}
+.navy .pill{background:#F4F1EA;color:#1F3550}.cream .pill{background:#1F3550;color:#fff}
+.logo{position:absolute;right:80px;bottom:110px;width:150px}
+.dots{position:absolute;left:0;right:0;bottom:60px;display:flex;justify-content:center;gap:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:currentColor;opacity:.3}.dots i.on{opacity:1}
+.tag{display:inline-block;padding:10px 24px;border-radius:12px;font-size:32px;font-weight:900;letter-spacing:.14em}
+.myth{position:absolute;left:90px;right:90px;top:250px}
+.myth .tag{background:#E9D9D2;color:#B23A3A}
+.myth .t{font-family:P;font-weight:800;font-size:76px;line-height:1.08;margin-top:26px;text-decoration:line-through;text-decoration-color:#B23A3A;text-decoration-thickness:6px;color:#6b7280}
+.truth{position:absolute;left:90px;right:90px;top:720px}
+.truth .tag{background:#1F3550;color:#fff}
+.truth .t{font-size:44px;line-height:1.45;margin-top:26px;font-weight:600;color:#1F3550}
+.ar{direction:rtl;unicode-bidi:isolate}
+/* cta */
+.ph{position:absolute;left:0;right:0;top:0;height:640px;background-size:cover;background-position:center}
+.ctab{position:absolute;left:0;right:0;top:640px;bottom:0;padding:56px 90px;text-align:center}
+.ctab h2{font-family:P;font-weight:800;font-size:76px;margin:0;line-height:1.05}
+.ctab p{font-size:38px;margin:16px 0 0;font-weight:600}
+.price{font-family:P;font-weight:800;font-size:120px;margin-top:20px;line-height:1}
+.price s{font-size:52px;opacity:.55;margin-right:16px;vertical-align:40px}
+.price small{font-family:Cairo;font-size:44px;font-weight:800;margin-left:16px}
+.go{display:inline-block;margin-top:28px;padding:22px 56px;border-radius:999px;font-size:40px;font-weight:800}
+.navy .go{background:#F4F1EA;color:#1F3550}.cream .go{background:#1F3550;color:#fff}
+.chk{position:absolute;left:90px;right:90px;top:740px;font-size:40px;line-height:1.35;font-weight:700}
+.chk div{display:flex;gap:22px;margin-bottom:20px;align-items:flex-start}
+.chk b{flex:none;width:54px;height:54px;border-radius:50%;background:#1F3550;color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;margin-top:2px}
+.chk span small{display:block;font-size:32px;font-weight:500;color:#4b5b6e}
+</style></head><body>
+
+<!-- A: 3 facts -->
+<div class="s navy" id="a1"><div class="eb">NECK FACTS</div>
+ <div class="big" style="top:330px;font-size:118px;line-height:1.02">3 facts about your neck nobody tells you 🤯</div>
+ <div class="pill">Swipe →</div><img class="logo" src="logo-white.png">
+ <div class="dots" style="color:#F4F1EA"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+<div class="s navy" id="a2"><div class="num">01</div>
+ <div class="big" style="top:520px;font-size:96px;line-height:1.05">Your head weighs about 5&nbsp;kg.</div>
+ <div class="body" style="top:800px">Roughly a bowling ball, balanced on your neck all day. At night, your pillow is the only thing holding it.</div>
+ <img class="logo" src="logo-white.png"><div class="dots" style="color:#F4F1EA"><i></i><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="s navy" id="a3"><div class="num">02</div>
+ <div class="big" style="top:520px;font-size:84px;line-height:1.06">Looking down at your phone can put up to 27&nbsp;kg on your neck.</div>
+ <div class="body" style="top:880px">Studies estimate the load grows the further your head tips forward. At a 60° tilt, it's around 27&nbsp;kg. Hours of scrolling add up.</div>
+ <img class="logo" src="logo-white.png"><div class="dots" style="color:#F4F1EA"><i></i><i></i><i class="on"></i><i></i><i></i></div></div>
+<div class="s navy" id="a4"><div class="num">03</div>
+ <div class="big" style="top:520px;font-size:92px;line-height:1.05">You spend about a third of your life asleep.</div>
+ <div class="body" style="top:840px">That's nearly 3,000 hours a year with your neck on your pillow. If it bends all night, you feel it in the morning.</div>
+ <img class="logo" src="logo-white.png"><div class="dots" style="color:#F4F1EA"><i></i><i></i><i></i><i class="on"></i><i></i></div></div>
+<div class="s cream" id="a5"><div class="ph" style="background-image:url(back.png);background-position:center 40%"></div>
+ <div class="ctab"><h2>Give your neck a break.</h2><p>Pilo holds your head and neck in line, all night. Back or side.</p>
+ <div class="price"><s>$80</s>$49<small>or 2 for $79</small></div>
+ <p style="font-size:34px">🚚 Free delivery across Lebanon · 💵 Pay on delivery</p><div class="go">piloshop.com</div></div></div>
+
+<!-- B: myths -->
+<div class="s cream" id="b1"><div class="eb">MYTH VS TRUTH</div>
+ <div class="big" style="top:300px;font-size:108px;line-height:1.03">3 neck pain myths every Lebanese family believes 😅</div>
+ <div class="ar" style="position:absolute;left:90px;top:900px;font-size:64px;font-weight:800;color:#35608F">ضربة هوا؟ 🌬️</div>
+ <div class="pill">Swipe →</div><img class="logo" src="logo-navy.png">
+ <div class="dots" style="color:#1F3550"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+<div class="s cream" id="b2"><div class="eb">MYTH #1</div>
+ <div class="myth"><span class="tag">MYTH</span><div class="t">“Two pillows give you more support.”</div></div>
+ <div class="truth"><span class="tag">TRUTH</span><div class="t">Stacking pillows pushes your head forward and bends your neck all night. The shape and height matter, not how many you pile up.</div></div>
+ <img class="logo" src="logo-navy.png"><div class="dots" style="color:#1F3550"><i></i><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="s cream" id="b3"><div class="eb">MYTH #2</div>
+ <div class="myth"><span class="tag">MYTH</span><div class="t">“It's always a darbet hawa.” 🌬️</div></div>
+ <div class="truth"><span class="tag">TRUTH</span><div class="t">A cold draft can leave your muscles feeling tight. But if you wake up stiff <b>every</b> morning, look at what's under your head first.</div></div>
+ <img class="logo" src="logo-navy.png"><div class="dots" style="color:#1F3550"><i></i><i></i><i class="on"></i><i></i><i></i></div></div>
+<div class="s cream" id="b4"><div class="eb">MYTH #3</div>
+ <div class="myth"><span class="tag">MYTH</span><div class="t">“You need a new mattress.”</div></div>
+ <div class="truth"><span class="tag">TRUTH</span><div class="t">Your mattress holds your back. Your neck rests on your pillow, so that's the first thing to check, and it costs a lot less.</div></div>
+ <img class="logo" src="logo-navy.png"><div class="dots" style="color:#1F3550"><i></i><i></i><i></i><i class="on"></i><i></i></div></div>
+<div class="s navy" id="b5"><div class="ph" style="background-image:url(back.png);background-position:center 40%"></div>
+ <div class="ctab"><h2>It's not the hawa. It's the pillow. 😉</h2><p>Tag the one who always blames the window 😂</p>
+ <div class="price"><s>$80</s>$49<small>or 2 for $79</small></div>
+ <p style="font-size:34px">🚚 Free delivery across Lebanon · 💵 Pay on delivery</p><div class="go">piloshop.com</div></div></div>
+
+<!-- C: single ad -->
+<div class="s cream" id="c1"><div class="ph" style="height:440px;background-image:url(flat.jpg);background-position:center 50%"></div>
+ <div style="position:absolute;left:90px;right:90px;top:480px"><div class="eb" style="position:static">WHY PEOPLE SWITCH</div>
+ <div style="font-family:P;font-weight:800;font-size:72px;line-height:1.04;margin-top:10px">3 reasons your neck will thank you</div></div>
+ <div class="chk">
+  <div><b>1</b><span>Neck roll + centre hollow<small>Holds your neck in line, on your back or your side</small></span></div>
+  <div><b>2</b><span>Cooling cover that zips off<small>Straight in the washing machine</small></span></div>
+  <div><b>3</b><span>Free delivery across Lebanon<small>You pay cash when it arrives</small></span></div>
+ </div>
+ <div style="position:absolute;left:90px;right:90px;bottom:70px;display:flex;align-items:center;justify-content:space-between">
+  <div><div style="font-family:P;font-weight:800;font-size:84px;line-height:1"><s style="font-size:40px;opacity:.5;vertical-align:28px">$80</s> $49</div><div style="font-size:30px;font-weight:700;color:#35608F">or 2 for $79 · ★ 4.65 (17 reviews)</div></div>
+  <div class="go" style="margin:0;background:#1F3550;color:#fff">Order now</div></div>
+</div>
+</body></html>
