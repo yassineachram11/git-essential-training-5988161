@@ -1,0 +1,62 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;src:url(playfair-display-latin-wght-normal.woff2) format('woff2');font-weight:400 900}
+@font-face{font-family:P;src:url(playfair-display-latin-wght-italic.woff2) format('woff2');font-weight:400 900;font-style:italic}
+@font-face{font-family:A;src:url(assistant-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:A;src:url(assistant-latin-800-normal.woff2);font-weight:800}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#1F3550}
+#bg{position:absolute;inset:0;background:radial-gradient(110% 70% at 50% 0%,#35608F 0%,#1F3550 55%,#15263C 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(140px);opacity:.55}
+#snow{position:absolute;inset:0}
+.e{position:absolute;left:0;right:0;text-align:center;color:#F5F1EB}
+.eb{font-family:A;font-weight:800;font-size:30px;letter-spacing:.32em;color:#BBD3EC}
+.lead{font-family:A;font-weight:700;font-size:52px;color:#D9E3EE}
+.big{font-family:P;font-weight:500;font-size:118px;line-height:1.02;letter-spacing:-.02em}
+.big i{font-weight:400;color:#BBD3EC}
+.date{font-family:P;font-weight:500;font-size:260px;line-height:1;letter-spacing:-.03em}
+.sub{font-family:P;font-style:italic;font-size:56px;color:#BBD3EC}
+#ph{position:absolute;left:110px;right:110px;top:420px;height:760px;border-radius:48px;overflow:hidden;background:url(two.jpg) center/cover;box-shadow:0 40px 90px rgba(0,0,0,.35)}
+.logo{width:300px;filter:brightness(0) invert(1)}
+.cta{display:inline-block;background:#F5F1EB;color:#1F3550;font-family:A;font-weight:800;font-size:46px;padding:28px 64px;border-radius:999px}
+</style></head><body>
+<div id="bg"><div class="blob" id="b1" style="width:900px;height:900px;background:#4F7FB3"></div><div class="blob" id="b2" style="width:700px;height:700px;background:#2A4C72"></div></div>
+<canvas id="snow" width="1080" height="1920"></canvas>
+<div class="e eb" id="a0" style="top:560px">REMINDER</div>
+<div class="e big" id="a1" style="top:640px">Last week<br>to order for<br><i>Christmas</i> 🎄</div>
+<div class="e lead" id="b0" style="top:560px">Order by</div>
+<div class="e date" id="b1t" style="top:650px">Dec <i style="font-style:italic;color:#BBD3EC">20</i></div>
+<div class="e sub" id="b2t" style="top:960px">and it's under the tree in time.</div>
+<div class="e lead" id="b3t" style="top:1080px;font-size:40px;color:#BBD3EC">Free delivery across Lebanon · 4 days max</div>
+<div id="ph"></div>
+<div class="e big" id="c1" style="top:1250px;font-size:96px">2 for <i>$79</i></div>
+<div class="e sub" id="c2" style="top:1380px">one to gift, one to keep 🎁</div>
+<div class="e" id="d0" style="top:470px"><img class="logo" src="logo-navy.png"></div>
+<div class="e big" id="d1" style="top:640px;font-size:100px">The gift they'll use<br><i>every night.</i></div>
+<div class="e" id="d2" style="top:900px;font-family:P;font-size:140px;font-weight:500"><span style="font-size:60px;color:#8FA6BF;text-decoration:line-through;vertical-align:52px;margin-right:18px">$80</span>$49</div>
+<div class="e lead" id="d3" style="top:1080px;font-size:46px;color:#BBD3EC">or 2 for $79</div>
+<div class="e lead" id="d4" style="top:1170px;font-size:38px">💵 Pay cash on delivery</div>
+<div class="e" id="d5" style="top:1290px"><span class="cta">Tap the link ↓</span></div>
+<script>
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const eo=x=>{x=cl(x);return x===1?1:1-Math.pow(2,-10*x)};const ei=x=>{x=cl(x);return x*x*x};
+function show(id,tin,tout,t,dy=50){const e=document.getElementById(id);let o=0,y=dy,b=14;
+ if(t>=tin){const k=eo((t-tin)/0.9);o=k;y=dy*(1-k);b=14*(1-k)}
+ if(tout!=null&&t>=tout){const k=ei((t-tout)/0.5);o*=1-k;y=-36*k;b=10*k}
+ e.style.opacity=o;e.style.transform=`translateY(${y}px)`;e.style.filter=`blur(${b}px)`}
+// deterministic snow
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const flakes=Array.from({length:90},()=>({x:rnd()*1080,y:rnd()*1920,r:2+rnd()*5,v:30+rnd()*60,a:.25+rnd()*.5,w:rnd()*6.28}));
+const cv=document.getElementById('snow').getContext('2d');
+function render(t){
+ [['b1',.11,200,300,250,150],['b2',.15,700,1500,-200,200]].forEach(([id,f,x,y,ax,ay])=>{const e=document.getElementById(id);e.style.left=(x+ax*Math.sin(t*f*2*Math.PI/2)-400)+'px';e.style.top=(y+ay*Math.cos(t*f*2*Math.PI/2)-400)+'px'});
+ cv.clearRect(0,0,1080,1920);
+ flakes.forEach(f=>{const y=(f.y+f.v*t)%1960-20, x=f.x+18*Math.sin(t*0.8+f.w);cv.beginPath();cv.fillStyle=`rgba(255,255,255,${f.a})`;cv.shadowColor='rgba(255,255,255,.8)';cv.shadowBlur=f.r*2;cv.arc(x,y,f.r,0,6.283);cv.fill()});
+ const A=0.3,B=3.0,C=5.9,D=8.9;
+ show('a0',A,B-0.6,t,30);show('a1',A+0.2,B-0.55,t);
+ show('b0',B,C-0.6,t,30);show('b1t',B+0.2,C-0.55,t,70);show('b2t',B+1.0,C-0.5,t);show('b3t',B+1.3,C-0.5,t,20);
+ const ph=document.getElementById('ph');const k=eo((t-C)/1.3);const ko=t>=D-0.6?ei((t-(D-0.6))/0.6):0;
+ ph.style.opacity=(t<C?0:1)*(1-ko);ph.style.clipPath=`inset(${(1-k)*45}% ${(1-k)*30}% ${(1-k)*45}% ${(1-k)*30}% round 48px)`;
+ ph.style.transform=`scale(${1.08-0.08*k+0.03*cl((t-C-1.3)/2)})`;ph.style.filter=`blur(${ko*12}px)`;
+ show('c1',C+0.8,D-0.6,t);show('c2',C+1.1,D-0.55,t);
+ show('d0',D,null,t,30);show('d1',D+0.2,null,t);show('d2',D+0.5,null,t);show('d3',D+0.7,null,t);show('d4',D+0.85,null,t);show('d5',D+1.0,null,t);
+}
+render(0);
+</script></body></html>
