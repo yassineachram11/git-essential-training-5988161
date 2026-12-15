@@ -1,0 +1,91 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;src:url(playfair-display-latin-wght-normal.woff2) format('woff2');font-weight:400 900}
+@font-face{font-family:P;src:url(playfair-display-latin-wght-italic.woff2) format('woff2');font-weight:400 900;font-style:italic}
+@font-face{font-family:A;src:url(assistant-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:A;src:url(assistant-latin-700-normal.woff2);font-weight:700}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0F1B2B}
+#bg{position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 55%,#24406A 0%,#13233A 60%,#0B1524 100%)}
+#red{position:absolute;inset:0;background:#E23B3B}
+#stop{position:absolute;left:0;right:0;top:700px;text-align:center;font-family:A,'Noto Color Emoji';font-weight:800;font-size:250px;color:#fff;letter-spacing:-.02em}
+#scene{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+#cap{position:absolute;left:60px;right:60px;top:330px;text-align:center;font-family:A,'Noto Color Emoji';font-weight:800;font-size:104px;line-height:1.02;color:#fff;-webkit-text-stroke:12px #0B1524;paint-order:stroke fill}
+#cap span{display:inline-block;margin:0 .14em}#cap span.on{color:#FFD84D;transform:scale(1.08)}
+.lbl{position:absolute;font-family:A;font-weight:800;font-size:48px;padding:14px 28px;border-radius:16px;white-space:nowrap}
+#end{position:absolute;inset:0;background:#F5F1EB;text-align:center;color:#1F3550}
+#end img{position:absolute;left:50%;top:430px;width:320px;margin-left:-160px}
+.eh{position:absolute;left:0;right:0;top:620px;font-family:P;font-weight:500;font-size:104px;line-height:1.04;letter-spacing:-.02em}.eh i{color:#35608F;font-weight:400}
+.ep{position:absolute;left:0;right:0;top:900px;font-family:P;font-weight:500;font-size:170px}.ep s{font-size:66px;color:#8A97A8;vertical-align:66px;margin-right:20px}
+.e2{position:absolute;left:0;right:0;top:1120px;font-family:A;font-weight:800;font-size:54px;color:#35608F}
+.e3{position:absolute;left:0;right:0;top:1215px;font-family:A,'Noto Color Emoji';font-weight:700;font-size:40px;color:#4A5D73}
+.cta{position:absolute;left:50%;top:1340px;transform:translateX(-50%);background:#1F3550;color:#F5F1EB;font-family:A;font-weight:800;font-size:50px;padding:30px 70px;border-radius:999px;white-space:nowrap}
+</style></head><body>
+<div id="bg"></div>
+<div id="scene">
+ <svg width="1080" height="1920" style="position:absolute;left:0;top:0">
+  <defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+  <rect x="40" y="1262" width="1000" height="46" rx="20" fill="#3A5A86"/><rect x="40" y="1308" width="1000" height="120" rx="20" fill="#2A4466"/>
+  <g id="gapg"><polygon id="gap2" points="310,1205 412,1214 412,1262 310,1262" fill="#FF4D4D" filter="url(#glow)"/><polygon id="gap" points="310,1205 412,1214 412,1262 310,1262" fill="#FF4D4D" opacity=".85"/></g>
+  <path id="pil" fill="#E9EEF5" stroke="#B9C6D6" stroke-width="5"/>
+  <path id="piltop" fill="none" stroke="#111A24" stroke-width="26" stroke-linecap="round"/>
+  <rect x="400" y="1148" width="600" height="116" rx="58" fill="#F3B05A"/>
+  <rect x="560" y="1128" width="460" height="140" rx="40" fill="#35608F"/>
+  <line id="neck" stroke="#F1C9A5" stroke-width="74" stroke-linecap="round"/>
+  <path id="spine" fill="none" stroke-width="10" stroke-dasharray="26 16" stroke-linecap="round"/>
+  <g id="pain" stroke="#FF4D4D" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="330,1110 305,1090 330,1072 305,1052"/><polyline points="420,1110 445,1090 420,1072 445,1052"/></g>
+ </svg>
+ <div id="head" style="position:absolute;width:190px;height:190px;font-size:170px;line-height:190px;text-align:center;font-family:'Noto Color Emoji'">😖</div>
+ <div id="hand" style="position:absolute;font-size:150px;font-family:'Noto Color Emoji'">✋</div>
+ <div class="lbl" id="lgap" style="background:#FF4D4D;color:#fff">↑ THE GAP</div>
+ <div class="lbl" id="lok" style="background:#3FBF7F;color:#fff">✓ gap filled</div>
+</div>
+<div id="cap"></div>
+<div id="red"></div><div id="stop">STOP ✋</div>
+<div id="end"><img src="logo-navy.png"><div class="eh">Neck in line.<br><i>Every night.</i></div><div class="ep"><s>$80</s>$49</div><div class="e2">or 2 for $79</div><div class="e3">🚚 Free delivery in Lebanon · 💵 Pay on delivery</div><div class="cta">piloshop.com</div></div>
+<script>
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=x=>{x=cl(x);return x===1?1:1-Math.pow(2,-10*x)},eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},back=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},lerp=(a,b,k)=>a+(b-a)*k;
+const L=[{"s": 0.1, "d": 2.85, "t": "Stop. Touch the back of your neck. Right now."}, {"s": 3.1, "d": 2.625, "t": "Now lie on your pillow. Feel that gap?"}, {"s": 5.875, "d": 2.975, "t": "That gap is where your neck bends, all night long."}, {"s": 9.0, "d": 1.625, "t": "Pilo fills it."}, {"s": 10.775, "d": 4.9, "t": "Neck in line. Every night. $49, free delivery in Lebanon."}];window.ENDT=12.675; // line timings injected
+// pillow profiles (same point count): x,y top points from left to right, closed to mattress 1262
+const flat=[[80,1240],[90,1222],[150,1214],[220,1212],[290,1216],[310,1234],[318,1262],[420,1262],[440,1262]];
+const pilo=[[70,1250],[80,1218],[150,1212],[230,1218],[300,1206],[350,1196],[410,1200],[432,1230],[440,1262]];
+function pillowPath(k){const p=flat.map((f,i)=>[lerp(f[0],pilo[i][0],k),lerp(f[1],pilo[i][1],k)]);let d=`M${p[0][0]},1262 L${p[0][0]},${p[0][1]}`;for(let i=1;i<p.length;i++){const m=[(p[i-1][0]+p[i][0])/2,(p[i-1][1]+p[i][1])/2];d+=` Q${p[i-1][0]},${p[i-1][1]} ${m[0]},${m[1]}`}d+=` L${p[p.length-1][0]},${p[p.length-1][1]} L${p[p.length-1][0]},1262 Z`;
+ let t=`M${p[1][0]},${p[1][1]}`;for(let i=2;i<p.length-1;i++){const m=[(p[i-1][0]+p[i][0])/2,(p[i-1][1]+p[i][1])/2];t+=` Q${p[i-1][0]},${p[i-1][1]} ${m[0]},${m[1]}`}return [d,t]}
+let chunks=[];
+function setCaps(){L.forEach((l,li)=>{const w=l.t.split(' ');const wt=w.map(x=>x.length+2),tot=wt.reduce((a,b)=>a+b);let acc=l.s;const times=w.map((x,i)=>{const s=acc;acc+=l.d*wt[i]/tot;return s});times.push(l.s+l.d+0.12);
+ let i=0;while(i<w.length){let n=1;while(n<3&&i+n<w.length&&!/[.,?!]$/.test(w[i+n-1]))n++;for(let j=0;j<n;j++)chunks.push({a:times[i+j],b:j<n-1?times[i+j+1]:times[i+n],w:w.slice(i,i+n),h:j,end:l.end});i+=n}})}
+function render(t){
+ if(!chunks.length)setCaps();
+ const [T0,T1,T2,T3,T4]=L.map(l=>l.s), END=window.ENDT;
+ // STOP slam
+ const red=document.getElementById('red'),st=document.getElementById('stop');
+ const so=t<0.75?1:1-eo((t-0.75)/0.35);red.style.opacity=so;st.style.opacity=so;
+ const sk=back(t/0.25);st.style.transform=`scale(${3-2*sk}) translate(${t<0.6?Math.sin(t*90)*8:0}px,${t<0.6?Math.cos(t*80)*6:0}px)`;
+ // camera
+ let z=1,cx=540,cy=1180;
+ const zin=eio((t-(T1+0.2))/1.2), zout=eio((t-(T3-0.2))/0.9);
+ z=1.35+0.6*zin-0.45*zout;
+ const fx=lerp(480,370,zin*(1-zout*0.6)), fy=lerp(1170,1200,zin);
+ const sc=document.getElementById('scene');sc.style.transform=`translate(${540-fx*z}px,${1040-fy*z}px) scale(${z})`;
+ // morph
+ const mk=eio((t-T3)/0.9);
+ const [d,tp]=pillowPath(mk);document.getElementById('pil').setAttribute('d',d);const top=document.getElementById('piltop');top.setAttribute('d',tp);top.style.opacity=mk;
+ document.getElementById('pil').setAttribute('fill',mk>0.5?'#F4F4F2':'#E9EEF5');
+ const hy=lerp(1138,1120,mk), hx=240;
+ const head=document.getElementById('head');head.style.left=(hx-95)+'px';head.style.top=(hy-95)+'px';head.style.transform=`rotate(${lerp(-108,-90,mk)}deg)`;head.textContent=t<T3+0.45?'😖':'😴';
+ const neck=document.getElementById('neck');neck.setAttribute('x1',hx+60);neck.setAttribute('y1',hy+lerp(52,40,mk));neck.setAttribute('x2',430);neck.setAttribute('y2',1182);
+ const gap=document.getElementById('gapg');const pulse=0.55+0.45*Math.sin(t*9);gap.style.opacity=(t<T1+0.6?0:cl((t-T1-0.6)/0.4))*(1-mk)*pulse+(t>=T1+0.6?0.15*(1-mk):0);
+ const sp=document.getElementById('spine');const sv=cl((t-T2)/0.5);const ctrlY=lerp(1250,1162,mk);sp.setAttribute('d',`M 170,${hy+5} Q 340,${ctrlY} 560,1190`);
+ sp.setAttribute('stroke',mk>0.5?'#5FD39A':'#FF4D4D');sp.style.opacity=Math.max(sv*(1-cl((t-T4-0.8)/0.4)),0);
+ document.getElementById('pain').style.opacity=(t>T2+0.6&&t<T3)?((Math.floor(t*6)%2)?1:0.4):0;
+ const lg=document.getElementById('lgap');lg.style.left='290px';lg.style.top='1272px';lg.style.opacity=(t>T1+1.4?cl((t-T1-1.4)/0.25):0)*(1-mk);lg.style.transform=`scale(${0.7+0.3*back((t-T1-1.4)/0.35)}) `;lg.style.transformOrigin='left top';lg.style.fontSize='30px';
+ const lo=document.getElementById('lok');lo.style.left='280px';lo.style.top='1272px';lo.style.fontSize='30px';lo.style.opacity=cl((t-T3-0.8)/0.25)*(1-cl((t-T4-0.8)/0.3));lo.style.transform=`scale(${0.7+0.3*back((t-T3-0.8)/0.35)})`;
+ // hand pats neck during L0
+ const hd=document.getElementById('hand');const ha=eo((t-1.1)/0.6);const pat=t>1.7&&t<T1?Math.abs(Math.sin((t-1.7)*10))*18:0;
+ hd.style.left=lerp(900,300,ha)+'px';hd.style.top=(lerp(1500,1095,ha)+pat)+'px';hd.style.opacity=t<1.1?0:(1-cl((t-T1-0.3)/0.3));hd.style.transform=`rotate(${lerp(30,-15,ha)}deg)`;
+ // captions
+ const c=chunks.find(c=>t>=c.a&&t<c.b&&!(t>=END));const cap=document.getElementById('cap');
+ if(c&&t>0.8){cap.innerHTML=c.w.map((x,j)=>`<span class="${j==c.h?'on':''}">${x.replace('Pee-lo','Pilo')}</span>`).join('');cap.style.opacity=1}else cap.style.opacity=0;
+ // end card
+ const e=document.getElementById('end');const ek=eo((t-END)/0.6);e.style.transform=`translateY(${(1-ek)*1920}px)`;
+ document.querySelector('.cta').style.transform=`translateX(-50%) scale(${1+0.035*Math.sin((t-END)*6)})`;
+}
+</script></body></html>
