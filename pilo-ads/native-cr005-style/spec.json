@@ -1,0 +1,188 @@
+{
+ "pov": {
+  "segs": [
+   [
+    "d",
+    30.8,
+    31.35
+   ],
+   [
+    "d",
+    22.6,
+    24.0,
+    60
+   ],
+   [
+    "d",
+    38.45,
+    39.1
+   ],
+   [
+    "d",
+    39.2,
+    40.3,
+    250
+   ],
+   [
+    "d",
+    34.3,
+    35.6
+   ],
+   [
+    "d",
+    40.5,
+    41.4
+   ]
+  ],
+  "texts": [
+   [
+    0,
+    4,
+    "top",
+    "POV: you finally woke up without a stiff neck 😮‍💨"
+   ]
+  ],
+  "end": [
+   "Pilo · $49",
+   "or 2 for $79 · free delivery in Lebanon · pay on delivery"
+  ],
+  "endSeg": 4
+ },
+ "stack": {
+  "segs": [
+   [
+    "d",
+    5.5,
+    7.4
+   ],
+   [
+    "d",
+    3.3,
+    4.4
+   ],
+   [
+    "d",
+    14.9,
+    16.6
+   ],
+   [
+    "d",
+    18.3,
+    20.4
+   ],
+   [
+    "d",
+    21.0,
+    22.0
+   ],
+   [
+    "d",
+    22.6,
+    24.0,
+    60
+   ]
+  ],
+  "texts": [
+   [
+    0,
+    2,
+    "top",
+    "Lebanese girls, stop stacking 2 pillows 🙅‍♀️"
+   ],
+   [
+    2,
+    3,
+    "top",
+    "it bends your neck all night"
+   ],
+   [
+    3,
+    5,
+    "top",
+    "do this instead 👇"
+   ]
+  ],
+  "end": [
+   "Pilo · $49",
+   "or 2 for $79 · free delivery in Lebanon · pay on delivery"
+  ],
+  "endSeg": 5
+ },
+ "shape": {
+  "segs": [
+   [
+    "d",
+    3.3,
+    4.4
+   ],
+   [
+    "d",
+    4.5,
+    5.4
+   ],
+   [
+    "d",
+    21.0,
+    22.55
+   ],
+   [
+    "d",
+    24.0,
+    25.5
+   ],
+   [
+    "d",
+    26.1,
+    28.2
+   ],
+   [
+    "d",
+    39.2,
+    40.3,
+    250
+   ],
+   [
+    "d",
+    34.3,
+    35.6
+   ]
+  ],
+  "texts": [
+   [
+    0,
+    2,
+    "top",
+    "Bought 3 pillows this year and still wake up stiff? 😩"
+   ],
+   [
+    2,
+    3,
+    "top",
+    "it's not about soft or hard. it's the SHAPE."
+   ],
+   [
+    3,
+    4,
+    "top",
+    "neck roll + hollow for your head"
+   ],
+   [
+    4,
+    5,
+    "top",
+    "and the cover goes in the machine 🧺"
+   ],
+   [
+    5,
+    6,
+    "top",
+    "back or side, your neck stays in line"
+   ]
+  ],
+  "end": [
+   "Pilo · $49",
+   "or 2 for $79 · free delivery in Lebanon · pay on delivery"
+  ],
+  "endSeg": 6
+ }
+}
