@@ -1,0 +1,100 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:O;src:url(node_modules/@fontsource/outfit/files/outfit-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:O;src:url(node_modules/@fontsource/outfit/files/outfit-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:O;src:url(node_modules/@fontsource/outfit/files/outfit-latin-600-normal.woff2);font-weight:600}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#02051A;font-family:O,sans-serif}
+#grid{position:absolute;inset:0;background-image:linear-gradient(#0B1433 2px,transparent 2px),linear-gradient(90deg,#0B1433 2px,transparent 2px);background-size:72px 72px;opacity:.9}
+.cap{position:absolute;left:70px;right:70px;top:1520px;text-align:center;color:#fff;font-weight:500;font-size:60px;line-height:1.18}
+.meta{position:absolute;left:110px;top:470px;color:#fff}
+.meta small{display:block;font-size:24px;letter-spacing:.3em;color:#8FA3C8;font-weight:500}
+.meta b{display:block;font-size:64px;font-weight:500;margin-top:6px}
+.pill{position:absolute;padding:14px 30px;border-radius:999px;font-size:34px;font-weight:500;white-space:nowrap}
+#hook{position:absolute;left:60px;right:60px;top:560px;text-align:center;color:#fff;font-weight:600;font-size:104px;line-height:1.05;letter-spacing:-.01em}
+#hook2{position:absolute;left:60px;right:60px;top:1400px;text-align:center;color:#8FA3C8;font-weight:500;font-size:52px}
+#tt{position:absolute;left:60px;right:60px;top:780px;text-align:center;color:#fff;font-weight:600;font-size:110px;line-height:1.08}
+#prod{position:absolute;inset:0;background:url(prod.png) center/cover}
+#pb{position:absolute;left:60px;right:60px;top:1700px;text-align:center;color:#2D3B55}
+#pb b{display:block;font-size:66px;font-weight:600}#pb span{display:block;font-size:34px;font-weight:500;color:#5C6B7D;margin-top:6px}
+</style></head><body>
+<div id="grid"></div>
+<svg id="sv" width="1080" height="1920" style="position:absolute;left:0;top:0">
+ <g id="scene" fill="none" stroke="#7FB3E8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <line x1="60" y1="1150" x2="1080" y2="1150" stroke="#2A4A7A"/>
+  <rect x="600" y="1005" width="520" height="145" rx="40"/>
+  <g id="spineDots"></g>
+  <rect id="p1" x="180" y="1080" width="300" height="70" rx="30"/>
+  <rect id="p2" x="195" y="1010" width="270" height="70" rx="30"/>
+  <path id="pc"/>
+  <g id="neck"></g>
+  <g id="head"><circle id="hc" r="118"/><circle id="ear" r="18"/><path id="hair"/></g>
+  <rect x="890" y="470" width="34" height="420" rx="17" stroke="#2A4A7A"/>
+  <rect id="meter" x="896" width="22" rx="11" stroke="none"/>
+ </g>
+ <text x="907" y="930" fill="#8FA3C8" font-size="22" text-anchor="middle" letter-spacing="4" font-family="O">STRAIN</text>
+</svg>
+<div class="meta" id="meta"><small>NECK · SIDE VIEW</small><b id="hour">Hour 1</b></div>
+<div class="pill" id="pill"></div>
+<div class="cap" id="cap"></div>
+<div id="hook">Do you sleep on<br>two pillows?</div><div id="hook2">Watch your neck.</div>
+<div id="tt"></div>
+<div id="prod"><div id="pb"><b>Pilo · $49</b><span>or 2 for $79 · Free delivery in Lebanon · Pay on delivery</span></div></div>
+<script>
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=x=>{x=cl(x);return x===1?1:1-Math.pow(2,-10*x)},eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},lerp=(a,b,k)=>a+(b-a)*k;
+const sd=document.getElementById('spineDots');for(let i=0;i<7;i++){const r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('x',640+i*62);r.setAttribute('y',1052);r.setAttribute('width',44);r.setAttribute('height',28);r.setAttribute('rx',8);r.setAttribute('fill','#3B7BD9');r.setAttribute('stroke','none');sd.appendChild(r)}
+const nk=document.getElementById('neck');const verts=[];for(let i=0;i<6;i++){const r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('width',34);r.setAttribute('height',30);r.setAttribute('rx',9);r.setAttribute('stroke','none');nk.appendChild(r);verts.push(r)}
+// states: hx,hy, ctrl offset (y of control point), color
+const S={two:{hy:858,hx:330,cy:930,tilt:28},flat:{hy:1000,hx:330,cy:1125,tilt:-6},pilo:{hy:965,hx:330,cy:1030,tilt:0}};
+function pilo(k){ // contour pillow path, opacity k
+ return 'M180 1150 L180 1100 Q190 1075 240 1078 Q300 1084 360 1080 Q420 1060 470 1035 Q540 1010 575 1050 Q590 1090 590 1150 Z'}
+const T={hook:0,two:2.8,flat:8.6,tt:12.6,pilo:15.4,prod:21.0,end:25.0};window.ENDT=T.end;
+function state(t){
+ if(t<T.flat) return [S.two,S.two,1];
+ if(t<T.flat+0.9){const k=eio((t-T.flat)/0.9);return [S.two,S.flat,k]}
+ if(t<T.pilo) return [S.flat,S.flat,1];
+ if(t<T.pilo+1.0){const k=eio((t-T.pilo)/1.0);return [S.flat,S.pilo,k]}
+ return [S.pilo,S.pilo,1]}
+function render(t){
+ const [a,b,k]=state(t);const hx=lerp(a.hx,b.hx,k),hy=lerp(a.hy,b.hy,k),cy=lerp(a.cy,b.cy,k),tilt=lerp(a.tilt,b.tilt,k);
+ const hc=document.getElementById('hc');hc.setAttribute('cx',hx);hc.setAttribute('cy',hy);
+ const ear=document.getElementById('ear');ear.setAttribute('cx',hx+10);ear.setAttribute('cy',hy-20);
+ document.getElementById('hair').setAttribute('d',`M${hx+60} ${hy-100} q30 -10 40 20 q25 0 30 30 q20 10 15 40`);
+ document.getElementById('head').setAttribute('transform',`rotate(${tilt} ${hx} ${hy})`);
+ // neck curve from head base to body
+ const x0=hx+95,y0=hy+45,x2=640,y2=1066,cx=(x0+x2)/2;
+ const phase=t<T.pilo+0.6?'bad':'good';
+ verts.forEach((r,i)=>{const u=(i+0.5)/6;const x=(1-u)*(1-u)*x0+2*(1-u)*u*cx+u*u*x2, y=(1-u)*(1-u)*y0+2*(1-u)*u*cy+u*u*y2;r.setAttribute('x',x-17);r.setAttribute('y',y-15);r.setAttribute('fill',phase=='bad'?'#F0645A':'#6FD6C2')});
+ // pillows
+ const p1=document.getElementById('p1'),p2=document.getElementById('p2'),pc=document.getElementById('pc');
+ const showTwo=t<T.flat?1:1-eio((t-T.flat)/0.7);p2.style.opacity=showTwo;p2.setAttribute('transform',`translate(${(1-showTwo)*-300},${(1-showTwo)*-40})`);
+ const flatK=t<T.flat?0:eio((t-T.flat)/0.9);p1.setAttribute('y',lerp(1080,1112,flatK));p1.setAttribute('height',lerp(70,38,flatK));
+ const pk=t<T.pilo?0:eio((t-T.pilo)/1.0);p1.style.opacity=1-pk;pc.setAttribute('d',pilo());pc.style.opacity=pk;pc.setAttribute('stroke','#6FD6C2');
+ // hour + meter
+ const seg=t<T.flat?[T.two+0.6,T.flat-0.3]:(t<T.tt?[T.flat+0.9,T.tt-0.2]:[T.pilo+1.0,T.prod-0.4]);
+ const hr=1+Math.floor(6*cl((t-seg[0])/(seg[1]-seg[0])));document.getElementById('hour').textContent='Hour '+hr;
+ let lvl= t<T.pilo ? lerp(0.15,0.88,cl((t-T.two-0.6)/4.5)) : lerp(0.88,0.08,eio((t-T.pilo-0.6)/1.6));
+ const mt=document.getElementById('meter');const H=408*lvl;mt.setAttribute('y',476+408-H);mt.setAttribute('height',Math.max(H,22));mt.setAttribute('fill',lvl>0.45?'#F0645A':'#6FD6C2');
+ // pill
+ const pill=document.getElementById('pill');let ptxt='',pcol='',pp=0;
+ if(t>T.two+2.2&&t<T.flat){ptxt='Head pushed forward';pcol='#F0645A';pp=cl((t-T.two-2.2)/0.3)}
+ else if(t>T.flat+1.6&&t<T.tt){ptxt='Nothing holding it up';pcol='#F0645A';pp=cl((t-T.flat-1.6)/0.3)}
+ else if(t>T.pilo+1.4&&t<T.prod){ptxt='Held in line';pcol='#6FD6C2';pp=cl((t-T.pilo-1.4)/0.3)}
+ pill.textContent=ptxt;pill.style.background=pcol;pill.style.color=pcol=='#6FD6C2'?'#02051A':'#fff';pill.style.opacity=pp;pill.style.left=(hx+60)+'px';pill.style.top='1200px';
+ // captions
+ const caps=[[T.two+0.3,T.flat-0.2,'Two pillows push your head forward.<br>For hours.'],[T.flat+0.9,T.tt-0.2,'One flat pillow?<br>Your neck just hangs instead.'],[T.pilo+1.0,T.prod-0.3,'Pilo is shaped to hold it<br>exactly in line.']];
+ const c=caps.find(c=>t>=c[0]&&t<c[1]);const ce=document.getElementById('cap');ce.innerHTML=c?c[2]:'';ce.style.opacity=c?Math.min(cl((t-c[0])/0.4),cl((c[1]-t)/0.3)):0;
+ // scene visibility
+ const sceneOn=(t>=T.two&&t<T.tt)||(t>=T.pilo&&t<T.prod);const sv=document.getElementById('scene');
+ let so=0;if(t>=T.two&&t<T.tt)so=Math.min(cl((t-T.two)/0.5),cl((T.tt-t)/0.4));if(t>=T.pilo&&t<T.prod)so=Math.min(cl((t-T.pilo)/0.4),cl((T.prod-t)/0.4));
+ document.getElementById('sv').style.opacity=so;document.getElementById('meta').style.opacity=so;pill.style.opacity=pp*so;
+ // hook
+ const hk=document.getElementById('hook'),h2=document.getElementById('hook2');const ho=t<T.two?Math.min(cl((t-0.1)/0.5),cl((T.two-t)/0.35)):0;hk.style.opacity=ho;hk.style.transform=`translateY(${(1-eo((t-0.1)/0.7))*40}px)`;h2.style.opacity=t<T.two?Math.min(cl((t-1.1)/0.4),cl((T.two-t)/0.35)):0;
+ // too high too low
+ const tt=document.getElementById('tt');let tx='',to=0;
+ if(t>=T.tt&&t<T.pilo){const u=t-T.tt;tx=u<1.4?'Too high.<br>Too low.':'Your neck needs<br><span style="color:#6FD6C2">the in-between.</span>';to=Math.min(cl(u/0.3),cl((T.pilo-t)/0.3));if(u>1.3&&u<1.5)to*=cl(Math.abs(u-1.4)/0.1)}
+ tt.innerHTML=tx;tt.style.opacity=to;
+ // product
+ const pr=document.getElementById('prod');pr.style.opacity=t<T.prod?0:eo((t-T.prod)/0.6);pr.style.transform=`scale(${1.04-0.04*eo((t-T.prod)/2)})`;
+ document.getElementById('pb').style.opacity=cl((t-T.prod-0.8)/0.5);
+}
+render(0);
+</script></body></html>
