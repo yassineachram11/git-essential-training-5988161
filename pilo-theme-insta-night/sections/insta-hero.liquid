@@ -10,12 +10,12 @@
 
 <style>
   #in-hero-{{ section.id }} { --in-line: #7FB3E8; --in-mint: var(--color-primary); --in-coral: var(--color-sale); }
-  .in-hero { position: relative; overflow: hidden; padding: clamp(28px, 5vw, 72px) 0 clamp(36px, 6vw, 88px); }
+  .in-hero { position: relative; overflow: hidden; padding: clamp(28px, 3.5vw, 48px) 0 clamp(36px, 6vw, 88px); }
   .in-hero__inner { width: min(100% - 32px, 1120px); margin-inline: auto; display: grid; gap: clamp(22px, 3vw, 40px); justify-items: center; text-align: center; }
   .in-hero__proof { display: inline-flex; align-items: center; gap: 10px; margin: 0; font-size: 14px; color: var(--color-text-muted); letter-spacing: .01em; }
   .in-hero__proof b { color: var(--color-text); font-weight: 600; }
   .in-hero__stars { color: var(--color-star, #F5C451); letter-spacing: 1px; }
-  .in-hero__title { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: clamp(42px, 8.4vw, 104px); line-height: .98; letter-spacing: -.035em; color: var(--color-text); }
+  .in-hero__title { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: clamp(42px, 7vw, 88px); line-height: .98; letter-spacing: -.035em; color: var(--color-text); }
   .in-hero__title span { display: block; }
   .in-hero__title em { font-style: normal; color: var(--in-mint); }
   .in-hero__sub { margin: 0; max-width: 34ch; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.45; color: var(--color-text-muted); }
@@ -31,7 +31,7 @@
   .in-hero__stage .spine { stroke-dasharray: 2 9; stroke-width: 3; }
   .in-hero__stage .fill-mint { fill: rgba(111,214,194,.12); }
   .in-hero__stage .fill-coral { fill: rgba(240,100,90,.14); }
-  @media (min-width: 750px) { .in-hero__stage { aspect-ratio: 7 / 3; } }
+  @media (min-width: 750px) { .in-hero__stage { aspect-ratio: 16 / 5; width: min(100%, 860px); } }
   .in-hero__stage .glow { stroke-width: 3; opacity: .55; filter: drop-shadow(0 0 6px var(--in-mint)); }
   .in-hero__label { position: absolute; left: 22px; top: 18px; display: grid; gap: 2px; text-align: left; }
   .in-hero__label b { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
