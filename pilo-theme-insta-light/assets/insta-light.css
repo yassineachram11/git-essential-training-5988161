@@ -73,9 +73,9 @@ body.in-light {
 .in-light .product-page--tint { background: transparent; }
 .in-light .buy-bar { background: rgba(255, 255, 255, 0.94); }
 
-/* Header: frosted white when stuck */
+/* Header: navy (keeps the white logo), frosted when stuck */
 .in-light .header-wrapper.is-stuck .header {
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(13, 24, 54, 0.9);
   -webkit-backdrop-filter: saturate(140%) blur(14px);
   backdrop-filter: saturate(140%) blur(14px);
 }
