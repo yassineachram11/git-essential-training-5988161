@@ -1,0 +1,215 @@
+{%- comment -%}
+  Insta Night hero: the @shop.pilo explainer, live on the homepage.
+  A line-art sleeper loops between a flat pillow (neck unsupported, coral)
+  and Pilo (neck in line, mint), with the price and the order button right under it.
+{%- endcomment -%}
+{%- liquid
+  assign p = section.settings.product
+  assign cta_link = section.settings.button_link | default: '#buy'
+-%}
+
+<style>
+  #in-hero-{{ section.id }} { --in-line: #7FB3E8; --in-mint: var(--color-primary); --in-coral: var(--color-sale); }
+  .in-hero { position: relative; overflow: hidden; padding: clamp(28px, 5vw, 72px) 0 clamp(36px, 6vw, 88px); }
+  .in-hero__inner { width: min(100% - 32px, 1120px); margin-inline: auto; display: grid; gap: clamp(22px, 3vw, 40px); justify-items: center; text-align: center; }
+  .in-hero__proof { display: inline-flex; align-items: center; gap: 10px; margin: 0; font-size: 14px; color: var(--color-text-muted); letter-spacing: .01em; }
+  .in-hero__proof b { color: var(--color-text); font-weight: 600; }
+  .in-hero__stars { color: var(--color-star, #F5C451); letter-spacing: 1px; }
+  .in-hero__title { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: clamp(42px, 8.4vw, 104px); line-height: .98; letter-spacing: -.035em; color: var(--color-text); }
+  .in-hero__title span { display: block; }
+  .in-hero__title em { font-style: normal; color: var(--in-mint); }
+  .in-hero__sub { margin: 0; max-width: 34ch; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.45; color: var(--color-text-muted); }
+
+  .in-hero__stage { position: relative; width: min(100%, 920px); aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid rgba(127,179,232,.18); border-radius: 28px;
+    background: radial-gradient(60% 70% at 50% 60%, rgba(111,214,194,.08), transparent 70%), rgba(6, 13, 40, .55); box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04); }
+  .in-hero__stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .in-hero__stage .ln { fill: none; stroke: var(--in-line); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .in-hero__stage .faint { opacity: .35; }
+  .in-hero__stage .coral { stroke: var(--in-coral); }
+  .in-hero__stage .mint { stroke: var(--in-mint); }
+  .in-hero__stage .spine { stroke-dasharray: 2 9; stroke-width: 3; }
+  .in-hero__stage .fill-mint { fill: rgba(111,214,194,.12); }
+  .in-hero__stage .fill-coral { fill: rgba(240,100,90,.14); }
+  @media (min-width: 750px) { .in-hero__stage { aspect-ratio: 7 / 3; } }
+  .in-hero__stage .glow { stroke-width: 3; opacity: .55; filter: drop-shadow(0 0 6px var(--in-mint)); }
+  .in-hero__label { position: absolute; left: 22px; top: 18px; display: grid; gap: 2px; text-align: left; }
+  .in-hero__label b { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+  .in-hero__label span { font-size: 15px; color: var(--color-text-muted); }
+  .in-hero__label .t-coral { color: var(--in-coral); } .in-hero__label .t-mint { color: var(--in-mint); }
+  .in-hero__stage text { font-family: var(--font-body); font-size: 17px; font-weight: 600; letter-spacing: .08em; }
+  .in-hero__stage .t-coral { fill: var(--in-coral); }
+  .in-hero__stage .t-mint { fill: var(--in-mint); }
+  .in-hero__stage .t-dim { fill: var(--color-text-muted); font-weight: 500; letter-spacing: .02em; font-size: 15px; }
+
+  .in-hero__state { animation: in-a 8s infinite; }
+  .in-hero__state--b { animation-name: in-b; }
+  .in-hero__state--b .draw { stroke-dasharray: 1; animation: in-draw 8s infinite; }
+  @keyframes in-a { 0%, 42% { opacity: 1 } 50%, 92% { opacity: 0 } 100% { opacity: 1 } }
+  @keyframes in-b { 0%, 42% { opacity: 0 } 50%, 92% { opacity: 1 } 100% { opacity: 0 } }
+  @keyframes in-draw { 0%, 46% { stroke-dashoffset: 1 } 64%, 100% { stroke-dashoffset: 0 } }
+  .in-hero__switch { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; display: flex; gap: 6px; padding: 5px; border-radius: 99px; background: rgba(2,5,26,.7); border: 1px solid rgba(127,179,232,.18); font-size: 13px; font-weight: 600; }
+  .in-hero__switch span { padding: 6px 12px; border-radius: 99px; color: var(--color-text-muted); }
+  .in-hero__switch .a { animation: in-chip-a 8s infinite; }
+  .in-hero__switch .b { animation: in-chip-b 8s infinite; }
+  @keyframes in-chip-a { 0%, 42% { background: rgba(240,100,90,.18); color: var(--in-coral) } 50%, 92% { background: transparent; color: var(--color-text-muted) } 100% { background: rgba(240,100,90,.18); color: var(--in-coral) } }
+  @keyframes in-chip-b { 0%, 42% { background: transparent; color: var(--color-text-muted) } 50%, 92% { background: rgba(111,214,194,.16); color: var(--in-mint) } 100% { background: transparent; color: var(--color-text-muted) } }
+  @media (prefers-reduced-motion: reduce) {
+    .in-hero__state, .in-hero__switch span, .in-hero__state--b .draw { animation: none; }
+    .in-hero__state--b .draw { stroke-dashoffset: 0; }
+    .in-hero__state--a { opacity: 0; }
+    .in-hero__switch .b { background: rgba(111,214,194,.16); color: var(--in-mint); }
+  }
+
+  .in-hero__buy { display: grid; gap: 14px; justify-items: center; width: min(100%, 460px); }
+  .in-hero__price { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 6px 12px; margin: 0; }
+  .in-hero__price strong { font-size: 34px; font-weight: 600; color: var(--color-text); letter-spacing: -.02em; }
+  .in-hero__price s { color: var(--color-text-muted); font-size: 18px; }
+  .in-hero__price span { color: var(--in-mint); font-weight: 600; font-size: 16px; }
+  .in-hero__cta { width: 100%; min-height: 58px; font-size: 18px; border-radius: 99px; gap: 10px; }
+  .in-hero__trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--color-text-muted); }
+  .in-hero__trust li { display: inline-flex; align-items: center; gap: 7px; }
+  .in-hero__trust li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--in-mint); box-shadow: 0 0 10px var(--in-mint); }
+
+  .in-sticky { position: fixed; z-index: 30; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 18px;
+    border-radius: 99px; background: rgba(4, 9, 32, .9); border: 1px solid rgba(127,179,232,.22); box-shadow: 0 12px 40px rgba(0,0,0,.5);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transform: translateY(140%); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .in-sticky.is-on { transform: none; }
+  .in-sticky__text { flex: 1; min-width: 0; font-size: 14px; line-height: 1.25; color: var(--color-text-muted); }
+  .in-sticky__text b { display: block; color: var(--color-text); font-size: 16px; font-weight: 600; }
+  .in-sticky .btn { min-height: 46px; border-radius: 99px; padding-inline: 20px; white-space: nowrap; }
+  @media (min-width: 990px) { .in-sticky { display: none; } }
+</style>
+
+<section id="in-hero-{{ section.id }}" class="in-hero" aria-labelledby="in-hero-title-{{ section.id }}">
+  <div class="in-hero__inner">
+    {%- if section.settings.proof != blank -%}
+      <p class="in-hero__proof" {{ section.shopify_attributes }}>
+        <span class="in-hero__stars" aria-hidden="true">★★★★★</span>
+        <span>{{ section.settings.proof }}</span>
+      </p>
+    {%- endif -%}
+
+    <h1 class="in-hero__title" id="in-hero-title-{{ section.id }}">
+      <span>{{ section.settings.title_line_1 | escape }}</span>
+      <span>{{ section.settings.title_line_2_before | escape }} <em>{{ section.settings.title_accent | escape }}</em></span>
+    </h1>
+
+    {%- if section.settings.subheading != blank -%}
+      <p class="in-hero__sub">{{ section.settings.subheading | escape }}</p>
+    {%- endif -%}
+
+    <div class="in-hero__stage" role="img" aria-label="{{ section.settings.label_flat | escape }} / {{ section.settings.label_pilo | escape }}">
+      <svg viewBox="100 150 700 200" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">
+        <path class="ln faint" d="M60 312 H800"/>
+        <path class="ln" d="M384 312 C372 290 372 252 404 238 C424 229 446 228 470 230 L560 232 C590 233 610 226 640 222 L800 216"/>
+        <path class="ln faint" d="M470 252 C520 262 580 262 640 252 C690 244 730 246 800 250"/>
+        <g class="in-hero__state in-hero__state--a">
+          <path class="ln coral fill-coral" d="M130 312 C130 300 136 296 150 296 H318 C332 296 338 300 338 312"/>
+          <path class="ln" d="M226 300 C190 300 172 274 176 246 C180 214 210 196 242 200 C262 202 278 212 286 226 L300 224 L292 238 C300 250 300 262 294 270"/>
+          <path class="ln" d="M252 232 q10 -6 18 0"/>
+          <path class="ln" d="M294 270 C320 276 344 292 384 312"/>
+          <path class="ln" d="M296 236 C330 232 360 234 404 238"/>
+          <path class="ln spine coral" d="M800 272 H420 C380 272 350 296 306 290 C280 286 252 282 226 284"/>
+          <path class="ln coral" d="M330 294 V280 M352 300 V288" stroke-dasharray="3 5"/>
+        </g>
+        <g class="in-hero__state in-hero__state--b">
+          <path class="ln mint fill-mint" d="M120 312 C120 286 132 276 152 278 C186 282 206 292 234 292 C268 292 292 258 322 258 C346 258 356 282 358 312"/>
+          <path class="ln" d="M232 282 C196 282 176 258 178 230 C182 198 212 180 244 184 C264 186 280 196 288 210 L302 208 L294 222 C302 234 302 246 296 254"/>
+          <path class="ln" d="M254 216 q10 -6 18 0"/>
+          <path class="ln" d="M296 254 C322 258 350 270 384 312"/>
+          <path class="ln" d="M298 220 C332 222 362 228 404 238"/>
+          <path class="ln spine mint" d="M800 266 H420 C380 266 340 258 300 250 C276 246 252 242 232 240"/>
+          <path class="ln mint glow draw" pathLength="1" d="M800 266 H420 C380 266 340 258 300 250 C276 246 252 242 232 240"/>
+        </g>
+      </svg>
+      <div class="in-hero__label in-hero__state in-hero__state--a">
+        <b class="t-coral">{{ section.settings.label_flat | escape }}</b>
+        <span>{{ section.settings.note_flat | escape }}</span>
+      </div>
+      <div class="in-hero__label in-hero__state in-hero__state--b">
+        <b class="t-mint">{{ section.settings.label_pilo | escape }}</b>
+        <span>{{ section.settings.note_pilo | escape }}</span>
+      </div>
+      <div class="in-hero__switch" aria-hidden="true">
+        <span class="a">{{ section.settings.chip_flat | escape }}</span>
+        <span class="b">{{ section.settings.chip_pilo | escape }}</span>
+      </div>
+    </div>
+
+    <div class="in-hero__buy">
+      {%- if p != blank -%}
+        <p class="in-hero__price">
+          <strong>{{ p.price | money_without_trailing_zeros }}</strong>
+          {%- if p.compare_at_price > p.price -%}<s>{{ p.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}
+          {%- if section.settings.bundle_text != blank -%}<span>{{ section.settings.bundle_text | escape }}</span>{%- endif -%}
+        </p>
+      {%- endif -%}
+      <a class="btn btn--primary in-hero__cta" href="{{ cta_link }}">
+        {{ section.settings.button_label | escape }}
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <ul class="in-hero__trust">
+        {%- if section.settings.trust_1 != blank -%}<li>{{ section.settings.trust_1 | escape }}</li>{%- endif -%}
+        {%- if section.settings.trust_2 != blank -%}<li>{{ section.settings.trust_2 | escape }}</li>{%- endif -%}
+        {%- if section.settings.trust_3 != blank -%}<li>{{ section.settings.trust_3 | escape }}</li>{%- endif -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{%- if section.settings.show_sticky -%}
+  <div class="in-sticky" data-in-sticky>
+    <p class="in-sticky__text">
+      <b>{% if p != blank %}{{ p.title | escape }} · {{ p.price | money_without_trailing_zeros }}{% endif %}</b>
+      {{ section.settings.sticky_note | escape }}
+    </p>
+    <a class="btn btn--primary" href="{{ cta_link }}">{{ section.settings.sticky_label | escape }}</a>
+  </div>
+  <script>
+    (function () {
+      var bar = document.querySelector('[data-in-sticky]');
+      var hero = document.getElementById('in-hero-{{ section.id }}');
+      var buy = document.querySelector('#{{ cta_link | remove: '/' | remove: '#' | default: 'buy' }} .product__buy-wrap, #{{ cta_link | remove: '/' | remove: '#' | default: 'buy' }} [type="submit"]');
+      if (!bar || !hero || !('IntersectionObserver' in window)) return;
+      var heroOut = false, buyIn = false;
+      function sync() { bar.classList.toggle('is-on', heroOut && !buyIn); }
+      new IntersectionObserver(function (e) { heroOut = !e[0].isIntersecting; sync(); }).observe(hero);
+      if (buy) new IntersectionObserver(function (e) { buyIn = e[0].isIntersecting; sync(); }).observe(buy);
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Night explainer hero",
+  "tag": "div",
+  "class": "section-in-hero",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product (for price)" },
+    { "type": "text", "id": "proof", "label": "Proof line", "default": "4.65 from 17 reviews · 50+ pillows delivered in Lebanon" },
+    { "type": "text", "id": "title_line_1", "label": "Heading line 1", "default": "It's not you." },
+    { "type": "text", "id": "title_line_2_before", "label": "Heading line 2", "default": "It's your" },
+    { "type": "text", "id": "title_accent", "label": "Heading accent word", "default": "pillow." },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "A flat pillow leaves your neck hanging for 8 hours. Pilo holds it in line, so you stop waking up stiff." },
+    { "type": "header", "content": "Animation labels" },
+    { "type": "text", "id": "label_flat", "label": "Flat pillow label", "default": "Flat pillow" },
+    { "type": "text", "id": "note_flat", "label": "Flat pillow note", "default": "Neck drops. Nothing under it." },
+    { "type": "text", "id": "label_pilo", "label": "Pilo label", "default": "Pilo" },
+    { "type": "text", "id": "note_pilo", "label": "Pilo note", "default": "Neck held in line all night." },
+    { "type": "text", "id": "chip_flat", "label": "Switch label 1", "default": "Normal pillow" },
+    { "type": "text", "id": "chip_pilo", "label": "Switch label 2", "default": "Pilo" },
+    { "type": "header", "content": "Buy" },
+    { "type": "text", "id": "bundle_text", "label": "Bundle line", "default": "or 2 for $79" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Choose your pack" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "trust_1", "label": "Trust point 1", "default": "Free delivery · 4 days max" },
+    { "type": "text", "id": "trust_2", "label": "Trust point 2", "default": "Pay cash on delivery" },
+    { "type": "text", "id": "trust_3", "label": "Trust point 3", "default": "Last batch, no restock" },
+    { "type": "header", "content": "Sticky bar (mobile)" },
+    { "type": "checkbox", "id": "show_sticky", "label": "Show sticky order bar", "default": true },
+    { "type": "text", "id": "sticky_note", "label": "Sticky bar note", "default": "Free delivery · Pay on delivery" },
+    { "type": "text", "id": "sticky_label", "label": "Sticky bar button", "default": "Order now" }
+  ],
+  "presets": [{ "name": "Night explainer hero" }]
+}
+{% endschema %}

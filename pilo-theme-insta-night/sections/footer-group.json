@@ -1,0 +1,86 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "Footer",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "brand": {
+          "type": "brand",
+          "settings": {
+            "text": "<p><strong>Follow us</strong></p>",
+            "show_social": true
+          }
+        },
+        "menu-1": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "main-menu"
+          }
+        },
+        "contact": {
+          "type": "text",
+          "settings": {
+            "heading": "Contact us",
+            "text": "<p>WhatsApp: <a href=\"https://wa.me/96178953771\" title=\"Chat with Pilo on WhatsApp\">+961 78 953 771</a></p><p>Email: <a href=\"mailto:shoppiloco@gmail.com\" title=\"Email Pilo\">shoppiloco@gmail.com</a></p>"
+          }
+        },
+        "menu-3": {
+          "type": "menu",
+          "settings": {
+            "heading": "Legal",
+            "menu": "policies"
+          }
+        },
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "heading": "Join the list",
+            "text": "",
+            "disclaimer": "Unsubscribe any time. We never share your email."
+          }
+        }
+      },
+      "block_order": [
+        "brand",
+        "menu-1",
+        "contact",
+        "menu-3",
+        "newsletter"
+      ],
+      "settings": {
+        "color_background": "#02051A",
+        "color_heading": "#EEF3FA",
+        "color_text": "#A9B8D0",
+        "color_accent": "#6FD6C2",
+        "color_accent_contrast": "#02051A",
+        "color_border": "#1E2D57",
+        "color_input_background": "#0A1431",
+        "color_input_text": "#EEF3FA",
+        "color_button_background": "#6FD6C2",
+        "color_button_text": "#02051A",
+        "columns_desktop": "5",
+        "wide_first_column": true,
+        "columns_mobile": "2",
+        "show_top_border": true,
+        "padding_top": 72,
+        "padding_bottom": 0,
+        "policy_menu": "policies",
+        "show_payment_icons": false
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}
