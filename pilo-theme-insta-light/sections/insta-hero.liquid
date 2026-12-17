@@ -1,0 +1,308 @@
+{%- comment -%}
+  Explainer hero, after the @shop.pilo reels.
+  A line-art sleeper on a flat pillow (neck dropping, coral) morphs into the same
+  sleeper on Pilo (neck in line, mint): the pillow reshapes, the head lifts, the
+  spine straightens and the gap under the neck fills. A scan line sweeps the change in.
+  It loops on its own; the two chips let a visitor switch it by hand.
+  The stage is always a dark "screen", so it reads the same on light and dark themes.
+{%- endcomment -%}
+{%- liquid
+  assign p = section.settings.product
+  assign cta_link = section.settings.button_link | default: '#buy'
+-%}
+
+<style>
+  .in-hero { position: relative; overflow: hidden; padding: clamp(28px, 3.5vw, 48px) 0 clamp(36px, 6vw, 88px); }
+  .in-hero__inner { width: min(100% - 32px, 1120px); margin-inline: auto; display: grid; gap: clamp(20px, 3vw, 36px); justify-items: center; text-align: center; }
+  .in-hero__proof { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 4px 10px; margin: 0; font-size: 14px; color: var(--color-text-muted); }
+  .in-hero__stars { color: var(--color-star, #F5B731); letter-spacing: 1px; }
+  .in-hero__title { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: clamp(42px, 7vw, 88px); line-height: .98; letter-spacing: -.035em; color: var(--color-text); }
+  .in-hero__title span { display: block; }
+  .in-hero__title em { font-style: normal; color: var(--color-primary); }
+  .in-hero__sub { margin: 0; max-width: 34ch; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.45; color: var(--color-text-muted); }
+
+  /* The stage: a dark screen, like the reel */
+  .in-stage { --s-line: #8DBDEB; --s-mint: #6FD6C2; --s-coral: #F0645A; --s-text: #EEF3FA; --s-muted: #9FB0CB;
+    position: relative; width: min(100%, 860px); aspect-ratio: 5 / 4; overflow: hidden; isolation: isolate;
+    border-radius: 28px; color: var(--s-text);
+    background:
+      radial-gradient(70% 80% at 35% 75%, rgba(111,214,194,var(--s-glow, 0)), transparent 70%),
+      radial-gradient(70% 80% at 35% 75%, rgba(240,100,90,var(--s-heat, .10)), transparent 70%),
+      linear-gradient(rgba(127,179,232,.06) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(90deg, rgba(127,179,232,.06) 1px, transparent 1px) 0 0 / 32px 32px,
+      #050B24;
+    box-shadow: 0 0 0 1px rgba(127,179,232,.18), 0 30px 70px rgba(2,5,26,.35); }
+  @media (min-width: 750px) { .in-stage { aspect-ratio: 5 / 2; } }
+  .in-stage svg { position: absolute; left: 0; right: 0; top: 74px; bottom: 60px; width: 100%; height: calc(100% - 134px); overflow: visible; }
+  @media (min-width: 750px) { .in-stage svg { top: 70px; height: calc(100% - 130px); } }
+  .in-stage .ln { fill: none; stroke: var(--s-line); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+  .in-stage .faint { opacity: .32; }
+  .in-stage .spine { stroke-width: 3.2; stroke-dasharray: 1.5 9; }
+  .in-stage .scan { stroke: var(--s-mint); stroke-width: 2; opacity: 0; }
+  .in-stage .z { font: 600 18px/1 var(--font-body, sans-serif); fill: var(--s-mint); opacity: 0; }
+
+  .in-stage__label { position: absolute; left: 22px; top: 18px; right: 22px; text-align: left; }
+  .in-stage__label > div { position: absolute; inset: 0 auto auto 0; display: grid; gap: 3px; transition: opacity .45s ease, transform .45s ease; }
+  .in-stage__label b { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+  .in-stage__label span { font-size: 15px; color: var(--s-muted); }
+  .in-stage__label .is-a b { color: var(--s-coral); }
+  .in-stage__label .is-b b { color: var(--s-mint); }
+  .in-stage[data-state="b"] .is-a, .in-stage[data-state="a"] .is-b { opacity: 0; transform: translateY(-6px); }
+
+  .in-stage__switch { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; display: flex; gap: 4px; padding: 4px; border-radius: 99px;
+    background: rgba(2,5,26,.75); box-shadow: inset 0 0 0 1px rgba(127,179,232,.2); }
+  .in-stage__switch button { appearance: none; border: 0; cursor: pointer; font: 600 13px/1 var(--font-body, sans-serif); padding: 9px 14px; border-radius: 99px;
+    color: var(--s-muted); background: transparent; transition: background-color .3s ease, color .3s ease; }
+  .in-stage__switch button:focus-visible { outline: 2px solid var(--s-mint); outline-offset: 2px; }
+  .in-stage[data-state="a"] [data-to="a"] { background: rgba(240,100,90,.2); color: var(--s-coral); }
+  .in-stage[data-state="b"] [data-to="b"] { background: rgba(111,214,194,.18); color: var(--s-mint); }
+
+  .in-hero__buy { display: grid; gap: 14px; justify-items: center; width: min(100%, 460px); }
+  .in-hero__price { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 6px 12px; margin: 0; }
+  .in-hero__price strong { font-size: 34px; font-weight: 600; color: var(--color-text); letter-spacing: -.02em; }
+  .in-hero__price s { color: var(--color-text-muted); font-size: 18px; }
+  .in-hero__price span { color: var(--color-primary); font-weight: 600; font-size: 16px; }
+  .in-hero__cta { width: 100%; min-height: 58px; font-size: 18px; border-radius: 99px; gap: 10px; }
+  .in-hero__trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--color-text-muted); }
+  .in-hero__trust li { display: inline-flex; align-items: center; gap: 7px; }
+  .in-hero__trust li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--color-primary); }
+
+  .in-sticky { position: fixed; z-index: 30; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 18px;
+    border-radius: 99px; background: color-mix(in srgb, var(--color-background) 90%, transparent); box-shadow: 0 0 0 1px var(--color-border), 0 12px 40px rgba(2,5,26,.28);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transform: translateY(140%); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .in-sticky.is-on { transform: none; }
+  .in-sticky__text { flex: 1; min-width: 0; margin: 0; font-size: 14px; line-height: 1.25; color: var(--color-text-muted); }
+  .in-sticky__text b { display: block; color: var(--color-text); font-size: 16px; font-weight: 600; }
+  .in-sticky .btn { min-height: 46px; border-radius: 99px; padding-inline: 20px; white-space: nowrap; }
+  @media (min-width: 990px) { .in-sticky { display: none; } }
+</style>
+
+<section id="in-hero-{{ section.id }}" class="in-hero" aria-labelledby="in-hero-title-{{ section.id }}">
+  <div class="in-hero__inner">
+    {%- if section.settings.proof != blank -%}
+      <p class="in-hero__proof">
+        <span class="in-hero__stars" aria-hidden="true">★★★★★</span>
+        <span>{{ section.settings.proof | escape }}</span>
+      </p>
+    {%- endif -%}
+
+    <h1 class="in-hero__title" id="in-hero-title-{{ section.id }}">
+      <span>{{ section.settings.title_line_1 | escape }}</span>
+      <span>{{ section.settings.title_line_2_before | escape }} <em>{{ section.settings.title_accent | escape }}</em></span>
+    </h1>
+
+    {%- if section.settings.subheading != blank -%}
+      <p class="in-hero__sub">{{ section.settings.subheading | escape }}</p>
+    {%- endif -%}
+
+    <figure class="in-stage" data-in-stage data-state="a" style="margin:0">
+      <div class="in-stage__label" aria-live="polite">
+        <div class="is-a"><b>{{ section.settings.label_flat | escape }}</b><span>{{ section.settings.note_flat | escape }}</span></div>
+        <div class="is-b"><b>{{ section.settings.label_pilo | escape }}</b><span>{{ section.settings.note_pilo | escape }}</span></div>
+      </div>
+
+      <svg viewBox="86 168 714 172" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="in-scan-{{ section.id }}" x1="0" x2="1">
+            <stop offset="0" stop-color="#6FD6C2" stop-opacity="0"/>
+            <stop offset="1" stop-color="#6FD6C2" stop-opacity=".28"/>
+          </linearGradient>
+        </defs>
+        <path class="ln faint" d="M60 312 H800"/>
+        <path class="ln" d="M384 312 C372 290 372 252 404 238 C424 229 446 228 470 230 L560 232 C590 233 610 226 640 222 L800 216"/>
+        <path class="ln faint" d="M470 252 C520 262 580 262 640 252 C690 244 730 246 800 250"/>
+
+        <path data-k="gap" d="M318 300 C340 298 360 304 384 312 L318 312 Z" fill="#F0645A" fill-opacity=".22" stroke="none"/>
+        <path data-k="pillow" class="ln" stroke-width="2.6"
+          data-a="M130 312 C130 300 136 296 150 296 C180 296 210 296 234 296 C268 296 300 296 318 296 C334 296 338 304 338 312"
+          data-b="M120 312 C120 286 132 276 152 278 C186 282 206 292 234 292 C268 292 292 258 322 258 C346 258 356 282 358 312"/>
+        <path data-k="head" class="ln"
+          data-a="M226 300 C190 300 172 274 176 246 C180 214 210 196 242 200 C262 202 278 212 286 226 L300 224 L292 238 C300 250 300 262 294 270"
+          data-b="M232 282 C196 282 176 258 178 230 C182 198 212 180 244 184 C264 186 280 196 288 210 L302 208 L294 222 C302 234 302 246 296 254"/>
+        <path data-k="eye" class="ln" data-a="M252 232 q10 -6 18 0" data-b="M254 216 q10 -6 18 0"/>
+        <path data-k="nape" class="ln" data-a="M294 270 C320 276 344 292 384 312" data-b="M296 254 C322 258 350 270 384 312"/>
+        <path data-k="throat" class="ln" data-a="M296 236 C330 232 360 234 404 238" data-b="M298 220 C332 222 362 228 404 238"/>
+        <path data-k="spine" class="ln spine"
+          data-a="M800 272 H420 C380 272 350 296 306 290 C280 286 252 282 226 284"
+          data-b="M800 266 H420 C380 266 340 258 300 250 C276 246 252 242 232 240"/>
+
+        <text class="z" data-z="0" x="300" y="186">z</text>
+        <text class="z" data-z="1" x="318" y="176" style="font-size:14px">z</text>
+        <text class="z" data-z="2" x="332" y="168" style="font-size:11px">z</text>
+
+        <rect data-k="sweep" x="60" y="150" width="120" height="170" fill="url(#in-scan-{{ section.id }})" opacity="0"/>
+        <path data-k="scan" class="ln scan" d="M0 150 V320"/>
+      </svg>
+
+      <div class="in-stage__switch" role="group" aria-label="{{ section.settings.chip_flat | escape }} / {{ section.settings.chip_pilo | escape }}">
+        <button type="button" data-to="a" aria-pressed="true">{{ section.settings.chip_flat | escape }}</button>
+        <button type="button" data-to="b" aria-pressed="false">{{ section.settings.chip_pilo | escape }}</button>
+      </div>
+    </figure>
+
+    <div class="in-hero__buy">
+      {%- if p != blank -%}
+        <p class="in-hero__price">
+          <strong>{{ p.price | money_without_trailing_zeros }}</strong>
+          {%- if p.compare_at_price > p.price -%}<s>{{ p.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}
+          {%- if section.settings.bundle_text != blank -%}<span>{{ section.settings.bundle_text | escape }}</span>{%- endif -%}
+        </p>
+      {%- endif -%}
+      <a class="btn btn--primary in-hero__cta" href="{{ cta_link }}">
+        {{ section.settings.button_label | escape }}
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <ul class="in-hero__trust">
+        {%- if section.settings.trust_1 != blank -%}<li>{{ section.settings.trust_1 | escape }}</li>{%- endif -%}
+        {%- if section.settings.trust_2 != blank -%}<li>{{ section.settings.trust_2 | escape }}</li>{%- endif -%}
+        {%- if section.settings.trust_3 != blank -%}<li>{{ section.settings.trust_3 | escape }}</li>{%- endif -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var stage = document.querySelector('#in-hero-{{ section.id }} [data-in-stage]');
+    if (!stage) return;
+    var svg = stage.querySelector('svg');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Paths with the same commands in both states: split into numbers and the text between them.
+    var morphs = [].map.call(svg.querySelectorAll('[data-a]'), function (el) {
+      var re = /-?\d*\.?\d+/g;
+      var a = el.getAttribute('data-a'), b = el.getAttribute('data-b');
+      return { el: el, parts: a.split(re), na: a.match(re).map(Number), nb: b.match(re).map(Number) };
+    });
+    function q(k) { return svg.querySelector('[data-k="' + k + '"]'); }
+    var spine = q('spine'), gap = q('gap'), pillow = q('pillow'), scan = q('scan'), sweep = q('sweep');
+    var zs = svg.querySelectorAll('.z');
+    function mix(c1, c2, t) { return 'rgb(' + c1.map(function (v, i) { return Math.round(v + (c2[i] - v) * t); }).join(',') + ')'; }
+    var CORAL = [240, 100, 90], MINT = [111, 214, 194], LINE = [141, 189, 235];
+    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+    function draw(t, now) {
+      morphs.forEach(function (m) {
+        var out = m.parts[0];
+        for (var i = 0; i < m.na.length; i++) out += (m.na[i] + (m.nb[i] - m.na[i]) * t).toFixed(1) + m.parts[i + 1];
+        m.el.setAttribute('d', out);
+      });
+      spine.style.stroke = mix(CORAL, MINT, t);
+      pillow.style.stroke = mix(CORAL, MINT, t);
+      pillow.style.fill = 'rgba(' + mix(CORAL, MINT, t).slice(4, -1) + ',' + (0.1 + 0.06 * t) + ')';
+      var pulse = reduce ? 1 : 0.65 + 0.35 * Math.sin(now / 260);
+      gap.style.opacity = ((1 - Math.min(1, t * 1.6)) * pulse).toFixed(2);
+      stage.style.setProperty('--s-glow', (0.14 * t).toFixed(3));
+      stage.style.setProperty('--s-heat', (0.10 * (1 - t)).toFixed(3));
+      for (var i = 0; i < zs.length; i++) {
+        var ph = ((now / 2400) + i / 3) % 1;
+        zs[i].style.opacity = (t > .85 && !reduce ? Math.sin(ph * Math.PI) * 0.9 : 0).toFixed(2);
+        zs[i].setAttribute('transform', 'translate(' + (ph * 10).toFixed(1) + ' ' + (-ph * 22).toFixed(1) + ')');
+      }
+    }
+
+    var t = 0, from = 0, to = 0, start = 0, dur = 1300, state = 'a';
+    var HOLD_A = 2600, HOLD_B = 3600, nextAt = 0, pausedUntil = 0, running = false;
+
+    function go(target, ms) {
+      state = target; stage.setAttribute('data-state', target);
+      [].forEach.call(stage.querySelectorAll('[data-to]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-to') === target)); });
+      from = t; to = target === 'b' ? 1 : 0; start = performance.now(); dur = ms;
+      if (reduce) { t = to; draw(t, 0); }
+    }
+
+    function frame(now) {
+      if (!running) return;
+      if (start) {
+        var k = Math.min(1, (now - start) / dur);
+        t = from + (to - from) * ease(k);
+        var x = 60 + 760 * k;
+        scan.setAttribute('d', 'M' + x.toFixed(1) + ' 150 V320');
+        scan.style.opacity = to === 1 && k < 1 ? (Math.sin(k * Math.PI) * 0.9).toFixed(2) : 0;
+        sweep.setAttribute('x', (x - 120).toFixed(1));
+        sweep.style.opacity = to === 1 && k < 1 ? (Math.sin(k * Math.PI)).toFixed(2) : 0;
+        if (k >= 1) { start = 0; nextAt = now + (state === 'a' ? HOLD_A : HOLD_B); }
+      } else if (now >= nextAt && now >= pausedUntil) {
+        go(state === 'a' ? 'b' : 'a', state === 'a' ? 1400 : 1000);
+      }
+      draw(t, now);
+      requestAnimationFrame(frame);
+    }
+
+    stage.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-to]');
+      if (!btn) return;
+      pausedUntil = performance.now() + 9000;
+      go(btn.getAttribute('data-to'), 1100);
+    });
+
+    draw(0, 0);
+    if (reduce) { go('b', 0); return; }
+    nextAt = performance.now() + 1400;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) {
+        var vis = e[0].isIntersecting;
+        if (vis && !running) { running = true; requestAnimationFrame(frame); }
+        else if (!vis) running = false;
+      }).observe(stage);
+    } else { running = true; requestAnimationFrame(frame); }
+  })();
+</script>
+
+{%- if section.settings.show_sticky -%}
+  <div class="in-sticky" data-in-sticky>
+    <p class="in-sticky__text">
+      <b>{% if p != blank %}{{ p.title | escape }} · {{ p.price | money_without_trailing_zeros }}{% endif %}</b>
+      {{ section.settings.sticky_note | escape }}
+    </p>
+    <a class="btn btn--primary" href="{{ cta_link }}">{{ section.settings.sticky_label | escape }}</a>
+  </div>
+  <script>
+    (function () {
+      var bar = document.querySelector('[data-in-sticky]');
+      var hero = document.getElementById('in-hero-{{ section.id }}');
+      var id = {{ cta_link | remove: '/' | remove: '#' | default: 'buy' | json }};
+      var buy = document.getElementById(id);
+      if (!bar || !hero || !('IntersectionObserver' in window)) return;
+      var heroOut = false, buyIn = false;
+      function sync() { bar.classList.toggle('is-on', heroOut && !buyIn); }
+      new IntersectionObserver(function (e) { heroOut = !e[0].isIntersecting; sync(); }).observe(hero);
+      if (buy) new IntersectionObserver(function (e) { buyIn = e[0].isIntersecting; sync(); }, { rootMargin: '-30% 0px -30% 0px' }).observe(buy);
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Night explainer hero",
+  "tag": "div",
+  "class": "section-in-hero",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product (for price)" },
+    { "type": "text", "id": "proof", "label": "Proof line", "default": "4.65 from 17 reviews · 50+ pillows delivered in Lebanon" },
+    { "type": "text", "id": "title_line_1", "label": "Heading line 1", "default": "It's not you." },
+    { "type": "text", "id": "title_line_2_before", "label": "Heading line 2", "default": "It's your" },
+    { "type": "text", "id": "title_accent", "label": "Heading accent word", "default": "pillow." },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "A flat pillow leaves your neck hanging for 8 hours. Pilo holds it in line, so you stop waking up stiff." },
+    { "type": "header", "content": "Animation labels" },
+    { "type": "text", "id": "label_flat", "label": "Flat pillow label", "default": "Flat pillow" },
+    { "type": "text", "id": "note_flat", "label": "Flat pillow note", "default": "Neck drops. Nothing under it." },
+    { "type": "text", "id": "label_pilo", "label": "Pilo label", "default": "Pilo" },
+    { "type": "text", "id": "note_pilo", "label": "Pilo note", "default": "Neck held in line all night." },
+    { "type": "text", "id": "chip_flat", "label": "Switch label 1", "default": "Normal pillow" },
+    { "type": "text", "id": "chip_pilo", "label": "Switch label 2", "default": "Pilo" },
+    { "type": "header", "content": "Buy" },
+    { "type": "text", "id": "bundle_text", "label": "Bundle line", "default": "or 2 for $79" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Choose your pack" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "trust_1", "label": "Trust point 1", "default": "Free delivery · 4 days max" },
+    { "type": "text", "id": "trust_2", "label": "Trust point 2", "default": "Pay cash on delivery" },
+    { "type": "text", "id": "trust_3", "label": "Trust point 3", "default": "Last batch, no restock" },
+    { "type": "header", "content": "Sticky bar (mobile)" },
+    { "type": "checkbox", "id": "show_sticky", "label": "Show sticky order bar", "default": true },
+    { "type": "text", "id": "sticky_note", "label": "Sticky bar note", "default": "Free delivery · Pay on delivery" },
+    { "type": "text", "id": "sticky_label", "label": "Sticky bar button", "default": "Order now" }
+  ],
+  "presets": [{ "name": "Night explainer hero" }]
+}
+{% endschema %}

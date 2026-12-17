@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Pilo · Insta Light
+   The @shop.pilo look on a light page: soft paper-blue background with a faint
+   navy grid, deep navy type, teal for "supported", coral for "strain". The hero
+   explainer stays a dark "screen", like the reels.
+   Colours come from theme settings (Theme settings > Colors); this file only
+   adds the grid, the type tuning and a few fixes.
+   ========================================================================== */
+
+:root {
+  --light-ink: #0D1836;
+  --light-line: #35608F;
+  --light-grid: rgba(13, 24, 54, 0.045);
+  --shadow-sm: 0 4px 14px rgba(13, 24, 54, 0.06);
+  --shadow-md: 0 14px 34px rgba(13, 24, 54, 0.09);
+  --shadow-lg: 0 24px 60px rgba(13, 24, 54, 0.12);
+  --color-primary-dark: #0B6A5C;
+  --color-star: #F5B731;
+}
+
+body.in-light {
+  background-color: var(--color-background);
+  background-image:
+    radial-gradient(1100px 520px at 88% -8%, rgba(111, 214, 194, 0.16), transparent 60%),
+    radial-gradient(900px 480px at -10% 25%, rgba(127, 179, 232, 0.16), transparent 60%),
+    linear-gradient(var(--light-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--light-grid) 1px, transparent 1px);
+  background-size: auto, auto, 48px 48px, 48px 48px;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+.in-light h1, .in-light h2, .in-light h3 { text-wrap: balance; letter-spacing: -0.02em; }
+.in-light p { text-wrap: pretty; }
+
+/* Sections sit on the grid */
+.in-light main .section { background-color: transparent; }
+
+/* Cards: white with a hairline edge */
+.in-light .card,
+.in-light .feature-card,
+.in-light .testimonial,
+.in-light .product__meta {
+  background-color: #FFFFFF;
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: none;
+}
+.in-light .image-with-text__media img,
+.in-light .product__media-main { box-shadow: 0 0 0 1px var(--color-border), var(--shadow-md); }
+
+/* Buttons */
+.in-light .btn--primary,
+.in-light .product__buy-wrap .btn--add { box-shadow: 0 10px 26px rgba(15, 127, 111, 0.25); font-weight: 600; }
+.in-light .product__buy-wrap .btn--buy-now,
+.in-light .shopify-payment-button__button--unbranded {
+  background-color: transparent;
+  color: var(--light-ink);
+  border: 1.5px solid var(--light-ink);
+  border-radius: var(--radius-button);
+  box-shadow: none;
+}
+.in-light .product__buy-wrap .btn--buy-now:hover:not([disabled]),
+.in-light .shopify-payment-button__button--unbranded:hover:not([disabled]) {
+  background-color: var(--light-ink);
+  color: #FFFFFF;
+}
+
+/* Buy box wash */
+.in-light .product-page--gradient {
+  background: radial-gradient(700px 380px at 50% 0%, rgba(111, 214, 194, 0.16), transparent 70%), transparent;
+}
+.in-light .product-page--tint { background: transparent; }
+.in-light .buy-bar { background: rgba(255, 255, 255, 0.94); }
+
+/* Header: frosted white when stuck */
+.in-light .header-wrapper.is-stuck .header {
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  backdrop-filter: saturate(140%) blur(14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.in-light { background-attachment: scroll; }
+}
