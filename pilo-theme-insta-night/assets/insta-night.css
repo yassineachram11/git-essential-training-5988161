@@ -112,6 +112,7 @@ body.in-night {
     transparent;
 }
 .in-night .product-page--tint { background: transparent; }
+.in-night .buy-bar,
 .in-night .product__sticky-bar,
 .in-night .sticky-atc {
   background: rgba(4, 9, 32, 0.92);
