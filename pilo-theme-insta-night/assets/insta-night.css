@@ -88,7 +88,7 @@ body.in-night {
 .in-night .faq details,
 .in-night .accordion,
 .in-night .value-prop,
-.in-night .product__trust,
+.in-night .product__meta,
 .in-night .trust-list {
   background-color: var(--night-glass);
   border-color: var(--night-glass-line);
@@ -119,6 +119,17 @@ body.in-night {
   border-top: 1px solid var(--night-glass-line);
 }
 .in-night .product-page [class*="badge"] { color: var(--night-ink); }
+
+/* Shopify's express "Buy it now" button: outline on the night */
+.in-night .shopify-payment-button__button--unbranded,
+.in-night .shopify-payment-button__button--unbranded:hover:not([disabled]) {
+  background-color: transparent;
+  color: var(--color-text);
+  border: 1.5px solid var(--night-line);
+  border-radius: var(--radius-button);
+}
+.in-night .shopify-payment-button__button--unbranded:hover:not([disabled]) { background-color: rgba(127, 179, 232, 0.12); }
+.in-night .product__meta { backdrop-filter: none; }
 
 /* --- Header: blurred navy glass when stuck --- */
 .in-night .header-wrapper.is-stuck .header {

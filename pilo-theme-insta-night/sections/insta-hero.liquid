@@ -22,7 +22,8 @@
 
   .in-hero__stage { position: relative; width: min(100%, 920px); aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid rgba(127,179,232,.18); border-radius: 28px;
     background: radial-gradient(60% 70% at 50% 60%, rgba(111,214,194,.08), transparent 70%), rgba(6, 13, 40, .55); box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04); }
-  .in-hero__stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .in-hero__stage svg { position: absolute; left: 0; right: 0; bottom: 0; top: 64px; width: 100%; height: calc(100% - 64px); }
+  @media (min-width: 750px) { .in-hero__stage svg { top: 40px; height: calc(100% - 40px); } }
   .in-hero__stage .ln { fill: none; stroke: var(--in-line); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .in-hero__stage .faint { opacity: .35; }
   .in-hero__stage .coral { stroke: var(--in-coral); }
@@ -99,7 +100,7 @@
     {%- endif -%}
 
     <div class="in-hero__stage" role="img" aria-label="{{ section.settings.label_flat | escape }} / {{ section.settings.label_pilo | escape }}">
-      <svg viewBox="100 150 700 200" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">
+      <svg viewBox="100 170 700 170" preserveAspectRatio="xMinYMax slice" aria-hidden="true" focusable="false">
         <path class="ln faint" d="M60 312 H800"/>
         <path class="ln" d="M384 312 C372 290 372 252 404 238 C424 229 446 228 470 230 L560 232 C590 233 610 226 640 222 L800 216"/>
         <path class="ln faint" d="M470 252 C520 262 580 262 640 252 C690 244 730 246 800 250"/>
