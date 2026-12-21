@@ -36,7 +36,8 @@
         "green": "#1F7A6E",
         "red": "#F0645A",
         "gold": "#6FD6C2"
-      }
+      },
+      "disabled": true
     },
     "main": {
       "type": "main-product",
@@ -79,7 +80,7 @@
             "label": "Offer ends in",
             "date": "2026-11-27",
             "hour": 23,
-            "expired_text": "🎄 Order by Dec 20 for Christmas · Last batch, no restock"
+            "expired_text": "Last batch, no restock · Free delivery in 4 days max"
           }
         },
         "bundle": {
@@ -108,8 +109,8 @@
           "settings": {
             "variant_index": 2,
             "label": "",
-            "note": "One for you, one for your partner, or keep one as a gift",
-            "badge": "🎁 Gift one, keep one",
+            "note": "One for you, one for your partner",
+            "badge": "Best value",
             "units": 2,
             "savings_override": "",
             "preselect": true

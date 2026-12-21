@@ -24,7 +24,7 @@
         "countdown_label": "BLACK FRIDAY · 2 FOR $89 · ENDS IN",
         "countdown_date": "2026-11-27",
         "countdown_hour": 23,
-        "countdown_expired_text": "🎄 CHRISTMAS GIFTS: ORDER BY DEC 20 · FREE DELIVERY · PAY ON DELIVERY",
+        "countdown_expired_text": "50+ PILLOWS DELIVERED ACROSS LEBANON · FREE DELIVERY IN 4 DAYS MAX · PAY ON DELIVERY",
         "countdown_link": "/products/pilo-1-0",
         "countdown_cta": "Shop",
         "color_background": "#040920",
@@ -72,7 +72,8 @@
         "green": "#0A1431",
         "red": "#13224A",
         "gold": "#6FD6C2"
-      }
+      },
+      "disabled": true
     }
   },
   "order": [
