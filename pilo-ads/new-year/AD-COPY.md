@@ -76,3 +76,15 @@ Last batch, no restock.
 
 **Headline:** The pillow that doesn't fold
 **Description:** $49 · Free delivery · Pay on delivery
+
+## 6 · Head test: `pilo-ad-ny-head-test.mp4`
+
+**Primary text**
+Same head. Two pillows 👀
+On a flat pillow it sinks and flops. On Pilo it's held in place, all night, so your neck isn't doing the work.
+Start 2027 without a stiff neck.
+💵 $49 · or 2 for $79 · 🚚 Free delivery in Lebanon, 4 days max · Pay cash on delivery
+Last batch, no restock.
+
+**Headline:** Held in place. All night.
+**Description:** $49 · Free delivery · Pay on delivery
