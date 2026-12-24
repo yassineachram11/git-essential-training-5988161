@@ -64,3 +64,15 @@ Last batch, no restock.
 
 Optional Arabic line to add at the end of any primary text:
 مخدّة بتسند رقبتك طول الليل · توصيل مجاني لكل لبنان · الدفع عند الاستلام
+
+## 5 · Dominoes: `pilo-ad-ny-dominoes.mp4`
+
+**Primary text**
+Every pillow folds eventually. Well… almost every pillow 👀
+Pilo's contour memory foam keeps its shape night after night, so your neck gets the same support every night.
+Start 2027 without a stiff neck.
+💵 $49 · or 2 for $79 · 🚚 Free delivery in Lebanon, 4 days max · Pay cash on delivery
+Last batch, no restock.
+
+**Headline:** The pillow that doesn't fold
+**Description:** $49 · Free delivery · Pay on delivery
