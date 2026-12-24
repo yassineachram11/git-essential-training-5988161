@@ -88,3 +88,15 @@ Last batch, no restock.
 
 **Headline:** Held in place. All night.
 **Description:** $49 · Free delivery · Pay on delivery
+
+## 7 · Morning stretch: `pilo-ad-ny-morning.mp4`
+
+**Primary text**
+Same morning. Different pillow ☀️
+Waking up rubbing your neck isn't normal. Pilo holds your neck in line all night, so mornings start with a stretch, not a wince.
+Start 2027 without a stiff neck.
+💵 $49 · or 2 for $79 · 🚚 Free delivery in Lebanon, 4 days max · Pay cash on delivery
+Last batch, no restock.
+
+**Headline:** Wake up and just stretch
+**Description:** $49 · Free delivery · Pay on delivery
